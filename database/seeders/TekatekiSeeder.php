@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\QuizOption;
+use App\Models\QuizQuestion;
 use Illuminate\Database\Seeder;
 
 class TekatekiSeeder extends Seeder
@@ -11,54 +13,77 @@ class TekatekiSeeder extends Seeder
      */
     public function run(): void
     {
-        //
         $data = [
             [
-                'pertanyaan' => 'Rumah adat suku Minangkabau disebut...',
-                'pilihan_a' => 'Rumah Gadang',
-                'pilihan_b' => 'Rumah Joglo',
-                'pilihan_c' => 'Rumah Tongkonan',
-                'pilihan_d' => 'Rumah Kebaya',
-                'jawaban_benar' => 'a',
-                'pembahasan' => 'Rumah Gadang adalah rumah adat khas Minangkabau dengan atap bergonjong.',
-            ],
-
-            [
-                'pertanyaan' => 'Baju adat yang digunakan oleh wanita minang disebut...',
-                'pilihan_a' => 'Teluk Belanga',
-                'pilihan_b' => 'Pakaian Penghulu',
-                'pilihan_c' => 'Ulee Balang',
-                'pilihan_d' => 'Baju Kuruang Basiba',
-                'jawaban_benar' => 'd',
-                'pembahasan' => 'Baju adat yang digunakan oleh wanita minang adalah Baju Kuruang Basiba.',
+                'question' => 'Atap Rumah Gadang yang melengkung ke atas disebut?',
+                'explanation' => 'Atap runcing melengkung pada Rumah Gadang dikenal sebagai gonjong.',
+                'options' => [
+                    'Gonjong' => true,
+                    'Limas' => false,
+                    'Joglo' => false,
+                    'Pelana' => false,
+                ],
             ],
             [
-                'pertanyaan' => 'Legenda Malin Kundang berasal dari desa nelayan di daerah mana...',
-                'pilihan_a' => 'Ngarai Sianok, Bukittinggi kota',
-                'pilihan_b' => 'Pantai Gandoriah, Pariaman',
-                'pilihan_c' => 'Danau Maninjau, Kabupaten Agam',
-                'pilihan_d' => 'Pantai Air Manis, Padang',
-                'jawaban_benar' => 'd',
-                'pembahasan' => 'Legenda Malin Kundang berasal dari desa Air Manis di Padang, tempat Pantai Air Manis yang kini menjadi tujuan wisata.',
+                'question' => 'Sistem kekerabatan masyarakat Minangkabau mengikuti garis keturunan...',
+                'explanation' => 'Minangkabau menganut sistem matrilineal, yaitu garis keturunan ibu.',
+                'options' => [
+                    'Ibu (matrilineal)' => true,
+                    'Ayah (patrilineal)' => false,
+                    'Kakek' => false,
+                    'Tidak ada aturan' => false,
+                ],
             ],
             [
-                'pertanyaan' => 'Dalam Hikayat Cindua Mato, Cindua Mato menjadi hulubalang di kerajaan mana...',
-                'pilihan_a' => 'Kesultanan Samudera Pasai',
-                'pilihan_b' => 'Kesultanan Malaka',
-                'pilihan_c' => 'Pagaruyuang',
-                'pilihan_d' => 'Kerajaan Sriwijaya',
-                'jawaban_benar' => 'c',
-                'pembahasan' => 'Cindua Mato bersahabat dengan Dang Tuangku, putra pewaris Kerajaan Pagaruyuang, dan kelak menjadi hulubalang di sana.',
+                'question' => 'Lengkapi falsafah: "Adat Basandi Syarak, Syarak Basandi ...".',
+                'explanation' => 'Falsafah lengkapnya: Adat Basandi Syarak, Syarak Basandi Kitabullah.',
+                'options' => [
+                    'Kitabullah' => true,
+                    'Alam Takambang' => false,
+                    'Nagari' => false,
+                    'Surau' => false,
+                ],
             ],
             [
-                'pertanyaan' => 'Apa makna warna hitam pada baju penghulu?...',
-                'pilihan_a' => 'Lambang duka atas wafatnya pemimpin terdahulu',
-                'pilihan_b' => 'Lambang kepemimpinan yang tahan celaan dan pujian',
-                'pilihan_c' => 'Lambang kekayaan yang dimiliki seluruh kaum penghulu',
-                'pilihan_d' => 'Lambang keberanian yang tidak gentar di medan perang',
-                'jawaban_benar' => 'c',
-                'pembahasan' => 'CUngkapan adatnya menyebut hitam tahan tempa, putih tahan cuci. Seorang pemimpin harus siap menerima umpat dan puji.',
+                'question' => 'Masakan daging berbumbu santan yang menjadi ikon kuliner Minang adalah?',
+                'explanation' => 'Rendang adalah hidangan ikonik Minangkabau.',
+                'options' => [
+                    'Rendang' => true,
+                    'Gudeg' => false,
+                    'Rawon' => false,
+                    'Papeda' => false,
+                ],
+            ],
+            [
+                'question' => 'Tarian Minangkabau yang menggunakan piring di telapak tangan disebut?',
+                'explanation' => 'Tari Piring menampilkan gerak lincah dengan piring di kedua telapak tangan.',
+                'options' => [
+                    'Tari Piring' => true,
+                    'Tari Saman' => false,
+                    'Tari Kecak' => false,
+                    'Tari Pendet' => false,
+                ],
             ],
         ];
+
+        foreach ($data as $item) {
+            $question = QuizQuestion::query()->updateOrCreate(
+                ['question' => $item['question']],
+                [
+                    'explanation' => $item['explanation'],
+                    'is_active' => true,
+                ],
+            );
+
+            foreach ($item['options'] as $text => $isCorrect) {
+                QuizOption::query()->updateOrCreate(
+                    [
+                        'question_id' => $question->id,
+                        'text' => $text,
+                    ],
+                    ['is_correct' => $isCorrect],
+                );
+            }
+        }
     }
 }

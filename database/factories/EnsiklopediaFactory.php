@@ -18,7 +18,10 @@ class EnsiklopediaFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nama' => fake()->unique()->words(2, true),
+            'deskripsi' => fake()->paragraph(),
+            'gambar' => null,
+            'kategori' => fake()->randomElement(['Rumah Adat', 'Pakaian Adat', 'Makanan']),
         ];
     }
 }

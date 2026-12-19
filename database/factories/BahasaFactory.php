@@ -18,7 +18,10 @@ class BahasaFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'indonesia' => fake()->unique()->word(),
+            'minang' => fake()->word(),
+            'kategori' => 'kata benda',
+            'contoh' => null,
         ];
     }
 }
