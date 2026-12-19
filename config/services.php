@@ -35,10 +35,16 @@ return [
         ],
     ],
 
+    'groq' => [
+        'key' => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL', 'openai/gpt-oss-120b'),
+        'url' => env('GROQ_URL', 'https://api.groq.com/openai/v1/chat/completions'),
+    ],
+
     'rancak_ai' => [
-        'api_key' => env('RANCAK_AI_API_KEY'),
+        'api_key' => env('RANCAK_AI_API_KEY', env('GROQ_API_KEY')),
         'base_url' => env('RANCAK_AI_BASE_URL', 'https://api.groq.com/openai/v1'),
-        'model' => env('RANCAK_AI_MODEL', 'llama-3.3-70b-versatile'),
+        'model' => env('RANCAK_AI_MODEL', env('GROQ_MODEL', 'openai/gpt-oss-120b')),
     ],
 
 ];

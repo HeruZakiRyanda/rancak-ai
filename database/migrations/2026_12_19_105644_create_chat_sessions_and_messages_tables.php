@@ -22,6 +22,10 @@ return new class extends Migration
             });
         }
 
+        if (Schema::hasTable('chat_messages') && ! Schema::hasColumn('chat_messages', 'chat_session_id')) {
+            Schema::rename('chat_messages', 'chat_messages_legacy');
+        }
+
         if (! Schema::hasTable('chat_messages')) {
             Schema::create('chat_messages', function (Blueprint $table): void {
                 $table->id();
