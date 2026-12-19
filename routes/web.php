@@ -12,10 +12,17 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KuisController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/hom', [HomeController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::redirect('/hom', '/')->name('home.legacy');
+
+Route::view('/ai-budaya', 'pages.ai-budaya.index')->name('ai.index');
+Route::view('/peta-budaya', 'pages.peta-budaya.index')->name('peta.index');
+Route::view('/event', 'pages.event.index')->name('event.index');
+Route::view('/tentang', 'pages.tentang')->name('tentang');
+Route::view('/bantuan', 'pages.bantuan')->name('bantuan');
 
 Route::get('/ensiklopedia', [EnsiklopediaController::class, 'index'])->name('ensiklopedia.index');
-Route::get('/ensiklopedia/{ensiklopedia}', [EnsiklopediaController::class, 'show'])->name('ensiklopedia.show');
+Route::get('/ensiklopedia/{slug}', [EnsiklopediaController::class, 'show'])->name('ensiklopedia.show');
 
 Route::get('/cerita', [CeritaController::class, 'index'])->name('cerita.index');
 Route::get('/cerita/{cerita}', [CeritaController::class, 'show'])->name('cerita.show');
@@ -35,6 +42,13 @@ Route::get('/bahasa-minang/{bahasa}', [BahasaController::class, 'show'])->name('
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::middleware('guest')->group(function (): void {
+    Route::view('/register', 'register')->name('register');
+    Route::post('/register', [AuthController::class, 'register'])
+        ->middleware('throttle:auth-login')
+        ->name('register.post');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
