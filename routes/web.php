@@ -12,7 +12,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KuisController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/hom', [HomeController::class, 'index'])->name('home');
 
 Route::get('/ensiklopedia', [EnsiklopediaController::class, 'index'])->name('ensiklopedia.index');
 Route::get('/ensiklopedia/{ensiklopedia}', [EnsiklopediaController::class, 'show'])->name('ensiklopedia.show');
