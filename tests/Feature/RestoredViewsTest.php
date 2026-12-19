@@ -80,7 +80,8 @@ it('renders every view used by the web controllers', function (): void {
 it('renders the application homepage instead of the Laravel starter page', function (): void {
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('Mengenal Budaya Minangkabau');
+        ->assertSee('Rancak AI')
+        ->assertSee('Melestarikan Budaya Minangkabau');
 });
 
 it('renders the cultural map page with its regional overview', function (): void {
@@ -102,6 +103,13 @@ it('renders an encyclopedia detail from its slug', function (): void {
     $this->get(route('ensiklopedia.show', 'rumah-gadang'))
         ->assertOk()
         ->assertSee('Rumah Gadang');
+});
+
+it('renders encyclopedia details that use an illustrated image placeholder', function (): void {
+    $this->get(route('ensiklopedia.show', 'randai'))
+        ->assertOk()
+        ->assertSee('Randai')
+        ->assertSee('Kesenian Tradisional');
 });
 
 it('shows direction validation errors on the translation form', function (): void {

@@ -1,267 +1,129 @@
-
 @extends('layouts.main')
 
-@section('title', 'Ensiklopedia Budaya | RANCAK AI')
+@section('title', 'Ensiklopedia Minang | RANCAK AI')
 
 @section('content')
-
-<section class="ensiklopedia-page">
-
-    <!-- HERO -->
-    <div class="ensiklopedia-hero">
-        <div class="ensiklopedia-hero-content">
-            <span class="ensiklopedia-label">
+<section class="ensiklopedia-page catalog-page">
+    <header class="catalog-heading">
+        <div class="catalog-title">
+            <span class="catalog-title-icon" aria-hidden="true">
                 <i class="fa-solid fa-book-open"></i>
-                PUSAT PENGETAHUAN BUDAYA
             </span>
-
-            <h1>
-                Ensiklopedia
-                <span>Budaya Minangkabau</span>
-            </h1>
-
-            <p>
-                Kenali lebih dekat kekayaan budaya Minangkabau,
-                mulai dari rumah adat, pakaian tradisional,
-                kesenian, hingga warisan adat istiadat.
-            </p>
-
-            <a href="#koleksi-budaya" class="ensiklopedia-hero-btn">
-                Jelajahi Koleksi
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-
-        <div class="ensiklopedia-hero-image">
-            <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                 alt="Rumah Gadang Minangkabau">
-            <div class="hero-image-caption">
-                <i class="fa-solid fa-landmark"></i>
-                Warisan Budaya Minangkabau
-            </div>
-        </div>
-    </div>
-
-
-    <!-- PENGANTAR -->
-    <div class="ensiklopedia-intro">
-        <div class="intro-icon">
-            <i class="fa-solid fa-book-bookmark"></i>
-        </div>
-
-        <div>
-            <h2>Menelusuri Warisan Leluhur</h2>
-            <p>
-                Setiap budaya memiliki cerita, makna, dan nilai
-                kehidupan yang diwariskan dari generasi ke generasi.
-                Temukan pengetahuan budaya Minangkabau melalui
-                ensiklopedia digital RANCAK AI.
-            </p>
-        </div>
-    </div>
-
-
-    <!-- KOLEKSI BUDAYA -->
-    <div class="ensiklopedia-collection" id="koleksi-budaya">
-
-        <div class="ensiklopedia-heading">
             <div>
-                <span>KOLEKSI PENGETAHUAN</span>
-                <h2>Jelajahi Budaya Minangkabau</h2>
+                <p class="catalog-eyebrow">JELAJAHI WARISAN LELUHUR</p>
+                <h1>Ensiklopedia Minang</h1>
+                <p>Pelajari lebih dalam tentang budaya Minangkabau.</p>
             </div>
-
-            <p>
-                Pilih topik yang ingin kamu pelajari.
-            </p>
         </div>
+    </header>
 
+    <div class="catalog-tools">
+        <label class="ensiklopedia-search catalog-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span class="sr-only">Cari budaya</span>
+            <input type="search" id="cariBudaya" placeholder="Cari topik budaya...">
+        </label>
 
-        <!-- PENCARIAN -->
-        <div class="ensiklopedia-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="cariBudaya"
-                   placeholder="Cari rumah adat, pakaian, kesenian...">
+        <div class="ensiklopedia-filters catalog-filters" aria-label="Filter kategori budaya">
+            <button type="button" class="ensiklopedia-filter active" data-filter="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="ensiklopedia-filter" data-filter="arsitektur" aria-pressed="false">Rumah Adat</button>
+            <button type="button" class="ensiklopedia-filter" data-filter="pakaian" aria-pressed="false">Pakaian Adat</button>
+            <button type="button" class="ensiklopedia-filter" data-filter="kesenian" aria-pressed="false">Kesenian</button>
+            <button type="button" class="ensiklopedia-filter" data-filter="tradisi" aria-pressed="false">Tradisi</button>
+            <button type="button" class="ensiklopedia-filter" data-filter="kuliner" aria-pressed="false">Kuliner</button>
         </div>
+    </div>
 
-
-        <!-- FILTER -->
-        <div class="ensiklopedia-filters">
-            <button class="ensiklopedia-filter active" data-filter="semua">
-                Semua
-            </button>
-            <button class="ensiklopedia-filter" data-filter="arsitektur">
-                Arsitektur
-            </button>
-            <button class="ensiklopedia-filter" data-filter="pakaian">
-                Pakaian Adat
-            </button>
-            <button class="ensiklopedia-filter" data-filter="kesenian">
-                Kesenian
-            </button>
-            <button class="ensiklopedia-filter" data-filter="tradisi">
-                Tradisi
-            </button>
-            <button class="ensiklopedia-filter" data-filter="kuliner">
-                Kuliner
-            </button>
-        </div>
-
-
-        <!-- KARTU -->
-        <div class="ensiklopedia-grid">
-
-            <article class="budaya-card" data-category="arsitektur">
+    <div class="ensiklopedia-grid catalog-grid" id="koleksi-budaya">
+        <article class="budaya-card catalog-card" data-category="arsitektur">
+            <a href="{{ route('ensiklopedia.show', 'rumah-gadang') }}" class="catalog-card-link">
                 <div class="budaya-card-image">
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Rumah Gadang">
-                    <span>Arsitektur</span>
+                    <img src="{{ asset('images/rumah-gadang2.jpg') }}" alt="Rumah Gadang Minangkabau" loading="lazy">
+                    <span>Rumah Adat</span>
                 </div>
-
                 <div class="budaya-card-content">
-                    <span class="budaya-card-number">01 / ARSITEKTUR</span>
-                    <h3>Rumah Gadang</h3>
-                    <p>
-                        Rumah adat Minangkabau dengan bentuk atap
-                        khas yang menyerupai tanduk kerbau.
-                    </p>
-                    <a href="{{ route('ensiklopedia.show', 'rumah-gadang') }}">
-                        Baca Selengkapnya
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <h2>Rumah Gadang</h2>
+                    <p>Simbol kehidupan keluarga dan kebersamaan masyarakat Minangkabau.</p>
+                    <span class="catalog-card-more">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
-            </article>
+            </a>
+        </article>
 
-
-            <article class="budaya-card" data-category="pakaian">
+        <article class="budaya-card catalog-card" data-category="pakaian">
+            <a href="{{ route('ensiklopedia.show', 'bundo-kanduang') }}" class="catalog-card-link">
                 <div class="budaya-card-image">
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Pakaian adat Minangkabau">
+                    <img src="{{ asset('images/baju-kurung.jpg') }}" alt="Busana adat perempuan Minangkabau" loading="lazy">
                     <span>Pakaian Adat</span>
                 </div>
-
                 <div class="budaya-card-content">
-                    <span class="budaya-card-number">02 / PAKAIAN</span>
-                    <h3>Baju Bundo Kanduang</h3>
-                    <p>
-                        Pakaian adat perempuan Minangkabau
-                        yang memiliki makna kehormatan dan tanggung jawab.
-                    </p>
-                    <a href="{{ route('ensiklopedia.show', 'bundo-kanduang') }}">
-                        Baca Selengkapnya
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <h2>Baju Bundo Kanduang</h2>
+                    <p>Busana adat perempuan Minangkabau yang sarat dengan nilai kehormatan.</p>
+                    <span class="catalog-card-more">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
-            </article>
+            </a>
+        </article>
 
-
-            <article class="budaya-card" data-category="kesenian">
+        <article class="budaya-card catalog-card" data-category="kesenian">
+            <a href="{{ route('ensiklopedia.show', 'randai') }}" class="catalog-card-link">
                 <div class="budaya-card-image">
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Seni Randai">
+                    <span class="catalog-card-placeholder" aria-hidden="true"><i class="fa-solid fa-masks-theater"></i></span>
                     <span>Kesenian</span>
                 </div>
-
                 <div class="budaya-card-content">
-                    <span class="budaya-card-number">03 / KESENIAN</span>
-                    <h3>Randai</h3>
-                    <p>
-                        Seni pertunjukan tradisional yang memadukan
-                        cerita, gerak, musik, dan dialog.
-                    </p>
-                    <a href="{{ route('ensiklopedia.show', 'randai') }}">
-                        Baca Selengkapnya
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <h2>Randai</h2>
+                    <p>Seni pertunjukan yang memadukan cerita, gerak, musik, dan dialog.</p>
+                    <span class="catalog-card-more">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
-            </article>
+            </a>
+        </article>
 
-
-            <article class="budaya-card" data-category="tradisi">
+        <article class="budaya-card catalog-card" data-category="tradisi">
+            <a href="{{ route('ensiklopedia.show', 'adat-perkawinan') }}" class="catalog-card-link">
                 <div class="budaya-card-image">
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Tradisi adat Minangkabau">
+                    <img src="{{ asset('images/penghulu.jpg') }}" alt="Pakaian adat laki-laki Minangkabau" loading="lazy">
                     <span>Tradisi</span>
                 </div>
-
                 <div class="budaya-card-content">
-                    <span class="budaya-card-number">04 / TRADISI</span>
-                    <h3>Adat Perkawinan</h3>
-                    <p>
-                        Rangkaian adat perkawinan yang mencerminkan
-                        nilai kekeluargaan dan kebersamaan.
-                    </p>
-                    <a href="{{ route('ensiklopedia.show', 'adat-perkawinan') }}">
-                        Baca Selengkapnya
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <h2>Adat Perkawinan</h2>
+                    <p>Tradisi yang melibatkan keluarga dan kaum dalam kehidupan adat.</p>
+                    <span class="catalog-card-more">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
-            </article>
+            </a>
+        </article>
 
-
-            <article class="budaya-card" data-category="kuliner">
+        <article class="budaya-card catalog-card" data-category="kuliner">
+            <a href="{{ route('ensiklopedia.show', 'rendang') }}" class="catalog-card-link">
                 <div class="budaya-card-image">
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Rendang Minangkabau">
+                    <span class="catalog-card-placeholder" aria-hidden="true"><i class="fa-solid fa-bowl-food"></i></span>
                     <span>Kuliner</span>
                 </div>
-
                 <div class="budaya-card-content">
-                    <span class="budaya-card-number">05 / KULINER</span>
-                    <h3>Rendang</h3>
-                    <p>
-                        Masakan khas Minangkabau yang dikenal
-                        dengan proses memasak dan rempahnya.
-                    </p>
-                    <a href="{{ route('ensiklopedia.show', 'rendang') }}">
-                        Baca Selengkapnya
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <h2>Rendang</h2>
+                    <p>Masakan khas Minangkabau yang dikenal dengan kekayaan rempahnya.</p>
+                    <span class="catalog-card-more">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
-            </article>
+            </a>
+        </article>
 
-
-            <article class="budaya-card" data-category="kesenian">
+        <article class="budaya-card catalog-card" data-category="kesenian">
+            <a href="{{ route('ensiklopedia.show', 'tari-piring') }}" class="catalog-card-link">
                 <div class="budaya-card-image">
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Tari tradisional Minangkabau">
+                    <span class="catalog-card-placeholder" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
                     <span>Kesenian</span>
                 </div>
-
                 <div class="budaya-card-content">
-                    <span class="budaya-card-number">06 / KESENIAN</span>
-                    <h3>Tari Piring</h3>
-                    <p>
-                        Tarian tradisional yang menggunakan piring
-                        sebagai properti utama dalam pertunjukan.
-                    </p>
-                    <a href="{{ route('ensiklopedia.show', 'tari-piring') }}">
-                        Baca Selengkapnya
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <h2>Tari Piring</h2>
+                    <p>Tarian tradisional Minangkabau yang menggunakan piring sebagai properti.</p>
+                    <span class="catalog-card-more">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
-            </article>
-
-        </div>
-
-        <p class="ensiklopedia-empty" id="hasilKosong" style="display:none;">
-            Budaya yang kamu cari belum ditemukan.
-        </p>
-
+            </a>
+        </article>
     </div>
 
-
-    <!-- PENUTUP -->
-    <section class="ensiklopedia-cta">
-        <span>WARISAN UNTUK GENERASI</span>
-        <h2>Kenali Budaya, Lestarikan Tradisi</h2>
-        <p>
-            Pengetahuan tentang budaya adalah langkah awal
-            untuk menjaga identitas dan warisan Minangkabau.
-        </p>
-    </section>
-
+    <p class="ensiklopedia-empty" id="hasilKosong" hidden>
+        Budaya yang kamu cari belum ditemukan.
+    </p>
 </section>
-
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -279,35 +141,33 @@ document.addEventListener('DOMContentLoaded', function () {
         cards.forEach(function (card) {
             const category = card.dataset.category;
             const content = card.textContent.toLowerCase();
-
-            const matchesCategory =
-                activeFilter === 'semua' || category === activeFilter;
-
+            const matchesCategory = activeFilter === 'semua' || category === activeFilter;
             const matchesSearch = content.includes(keyword);
 
-            if (matchesCategory && matchesSearch) {
-                card.style.display = '';
+            card.hidden = !(matchesCategory && matchesSearch);
+
+            if (!card.hidden) {
                 visibleCount++;
-            } else {
-                card.style.display = 'none';
             }
         });
 
-        emptyMessage.style.display = visibleCount === 0 ? 'block' : 'none';
+        emptyMessage.hidden = visibleCount > 0;
     }
 
     searchInput.addEventListener('input', filterCards);
 
     filterButtons.forEach(function (button) {
         button.addEventListener('click', function () {
-            filterButtons.forEach(item => item.classList.remove('active'));
+            filterButtons.forEach(function (item) {
+                item.classList.remove('active');
+                item.setAttribute('aria-pressed', 'false');
+            });
             this.classList.add('active');
-
+            this.setAttribute('aria-pressed', 'true');
             activeFilter = this.dataset.filter;
             filterCards();
         });
     });
 });
 </script>
-
 @endsection

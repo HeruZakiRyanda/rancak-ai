@@ -11,7 +11,7 @@
             'kategori' => 'Arsitektur Tradisional',
             'judul' => 'Rumah Gadang',
             'subjudul' => 'Rumah adat sebagai simbol kehidupan dan kebersamaan masyarakat Minangkabau.',
-            'gambar' => 'images/rumah-gadang.jpg',
+            'gambar' => 'images/rumah-gadang2.jpg',
             'lokasi' => 'Sumatera Barat',
             'isi' => [
                 [
@@ -33,7 +33,7 @@
             'kategori' => 'Pakaian Adat',
             'judul' => 'Baju Bundo Kanduang',
             'subjudul' => 'Busana adat perempuan Minangkabau yang sarat dengan nilai kehormatan.',
-            'gambar' => 'images/rumah-gadang.jpg',
+            'gambar' => 'images/baju-kurung.jpg',
             'lokasi' => 'Sumatera Barat',
             'isi' => [
                 [
@@ -55,7 +55,7 @@
             'kategori' => 'Kesenian Tradisional',
             'judul' => 'Randai',
             'subjudul' => 'Seni pertunjukan Minangkabau yang memadukan cerita, gerak, musik, dan dialog.',
-            'gambar' => 'images/rumah-gadang.jpg',
+            'gambar' => null,
             'lokasi' => 'Sumatera Barat',
             'isi' => [
                 [
@@ -77,7 +77,7 @@
             'kategori' => 'Tradisi Adat',
             'judul' => 'Adat Perkawinan Minangkabau',
             'subjudul' => 'Tradisi perkawinan yang melibatkan keluarga dan kaum dalam kehidupan adat.',
-            'gambar' => 'images/rumah-gadang.jpg',
+            'gambar' => 'images/penghulu.jpg',
             'lokasi' => 'Sumatera Barat',
             'isi' => [
                 [
@@ -99,7 +99,7 @@
             'kategori' => 'Kuliner Tradisional',
             'judul' => 'Rendang',
             'subjudul' => 'Kuliner khas Minangkabau dengan kekayaan rempah dan teknik memasak.',
-            'gambar' => 'images/rumah-gadang.jpg',
+            'gambar' => null,
             'lokasi' => 'Sumatera Barat',
             'isi' => [
                 [
@@ -121,7 +121,7 @@
             'kategori' => 'Kesenian Tradisional',
             'judul' => 'Tari Piring',
             'subjudul' => 'Tarian tradisional Minangkabau yang menggunakan piring sebagai properti.',
-            'gambar' => 'images/rumah-gadang.jpg',
+            'gambar' => null,
             'lokasi' => 'Sumatera Barat',
             'isi' => [
                 [
@@ -144,89 +144,85 @@
 @endphp
 
 @if ($budaya)
-
-<section class="detail-budaya-page">
-
-    <div class="detail-breadcrumb">
-        <a href="{{ route('home') }}">Beranda</a>
-        <i class="fa-solid fa-chevron-right"></i>
-        <a href="{{ route('ensiklopedia.index') }}">Ensiklopedia</a>
-        <i class="fa-solid fa-chevron-right"></i>
-        <span>{{ $budaya['judul'] }}</span>
-    </div>
-
-    <div class="detail-budaya-hero">
-
-        <div class="detail-budaya-image">
-            <img src="{{ asset($budaya['gambar']) }}"
-                 alt="{{ $budaya['judul'] }}">
-        </div>
-
-        <div class="detail-budaya-heading">
-            <span class="detail-budaya-category">
-                {{ $budaya['kategori'] }}
-            </span>
-
-            <h1>{{ $budaya['judul'] }}</h1>
-
-            <p>{{ $budaya['subjudul'] }}</p>
-
-            <div class="detail-budaya-location">
-                <i class="fa-solid fa-location-dot"></i>
-                {{ $budaya['lokasi'] }}
-            </div>
-        </div>
-
-    </div>
-
-
-    <div class="detail-budaya-layout">
-
-        <article class="detail-budaya-content">
-
-            <span class="detail-content-label">
-                MENGENAL LEBIH DEKAT
-            </span>
-
-            <h2>Tentang {{ $budaya['judul'] }}</h2>
-
-            @foreach ($budaya['isi'] as $bagian)
-                <section class="detail-content-section">
-                    <h3>{{ $bagian['judul'] }}</h3>
-                    <p>{{ $bagian['paragraf'] }}</p>
-                </section>
-            @endforeach
-
-            <a href="{{ route('ensiklopedia.index') }}"
-               class="detail-back-btn">
-                <i class="fa-solid fa-arrow-left"></i>
-                Kembali ke Ensiklopedia
+<section class="detail-budaya-page culture-detail-page">
+    <div class="detail-layout">
+        <aside class="detail-category-sidebar" aria-label="Kategori budaya">
+            <h2>Kategori Budaya</h2>
+            <a href="{{ route('ensiklopedia.index') }}#koleksi-budaya" class="{{ $slug === 'rumah-gadang' ? 'active' : '' }}">
+                <i class="fa-solid fa-house" aria-hidden="true"></i> Rumah Adat
             </a>
-
-        </article>
-
-
-        <aside class="detail-budaya-sidebar">
-
-            <div class="detail-sidebar-card">
-                <i class="fa-solid fa-landmark"></i>
-                <h3>Warisan Minangkabau</h3>
-                <p>
-                    Setiap warisan budaya memiliki cerita dan
-                    nilai yang perlu dikenal serta dilestarikan.
-                </p>
-            </div>
-
-            <div class="detail-sidebar-quote">
-                <span>FILOSOFI MINANGKABAU</span>
-                <p>Alam Takambang Jadi Guru</p>
-                <small>Alam terkembang menjadi guru.</small>
-            </div>
-
+            <a href="{{ route('ensiklopedia.index') }}#koleksi-budaya" class="{{ $slug === 'bundo-kanduang' ? 'active' : '' }}">
+                <i class="fa-solid fa-shirt" aria-hidden="true"></i> Pakaian Adat
+            </a>
+            <a href="{{ route('ensiklopedia.index') }}#koleksi-budaya" class="{{ in_array($slug, ['randai', 'tari-piring'], true) ? 'active' : '' }}">
+                <i class="fa-solid fa-person-dancing" aria-hidden="true"></i> Kesenian Tradisional
+            </a>
+            <a href="{{ route('ensiklopedia.index') }}#koleksi-budaya" class="{{ $slug === 'adat-perkawinan' ? 'active' : '' }}">
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i> Tradisi Adat
+            </a>
+            <a href="{{ route('ensiklopedia.index') }}#koleksi-budaya" class="{{ $slug === 'rendang' ? 'active' : '' }}">
+                <i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Makanan Khas
+            </a>
+            <a href="{{ route('ensiklopedia.index') }}#koleksi-budaya">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i> Sejarah & Filosofi
+            </a>
         </aside>
 
-    </div>
+        <div class="detail-content-area">
+            <div class="detail-breadcrumb">
+                <a href="{{ route('home') }}">Beranda</a>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <a href="{{ route('ensiklopedia.index') }}">Ensiklopedia</a>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <span>{{ $budaya['judul'] }}</span>
+            </div>
 
+            <div class="detail-content-heading">
+                <div>
+                    <span class="detail-budaya-category">{{ $budaya['kategori'] }}</span>
+                    <h1>{{ $budaya['judul'] }}</h1>
+                    <p>{{ $budaya['subjudul'] }}</p>
+                </div>
+                <span class="detail-heading-mark" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+            </div>
+
+            <div class="detail-feature-layout">
+                <div class="detail-budaya-image">
+                    @if ($budaya['gambar'])
+                        <img src="{{ asset($budaya['gambar']) }}" alt="{{ $budaya['judul'] }}">
+                    @else
+                        <div class="detail-image-placeholder" aria-hidden="true">
+                            <i class="fa-solid {{ $slug === 'rendang' ? 'fa-bowl-food' : 'fa-masks-theater' }}"></i>
+                            <span>{{ $budaya['kategori'] }}</span>
+                        </div>
+                    @endif
+                </div>
+                <aside class="detail-sidebar-quote">
+                    <span>FILOSOFI</span>
+                    <p>Alam Takambang Jadi Guru</p>
+                    <small>Alam terkembang menjadi guru.</small>
+                </aside>
+            </div>
+
+            <section class="detail-characteristics">
+                <h2>Ciri Khas</h2>
+                @foreach ($budaya['isi'] as $bagian)
+                    <article class="detail-characteristic">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        <div>
+                            <h3>{{ $bagian['judul'] }}</h3>
+                            <p>{{ $bagian['paragraf'] }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </section>
+
+            <a href="{{ route('ensiklopedia.index') }}" class="detail-back-btn">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                Kembali ke Ensiklopedia
+            </a>
+        </div>
+    </div>
 </section>
 
 @else
