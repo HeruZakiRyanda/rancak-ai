@@ -25,5 +25,6 @@ class DatabaseSeeder extends Seeder
          $this->call(EnsiklopediaSeeder::class);
          $this->call(CeritaSeeder::class);
          $this->call(BahasaSeeder::class);
+         $this->call(TekatekiSeeder::class);
     }
 }
