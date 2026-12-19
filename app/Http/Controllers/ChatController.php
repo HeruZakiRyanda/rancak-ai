@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ChatConversation;
+use App\Models\ChatSession;
 use App\Services\RancakAi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -11,7 +11,7 @@ class ChatController extends Controller
 {
     public function index(Request $request)
     {
-        $percakapan = ChatConversation::where('user_id', auth()->id())
+        $percakapan = ChatSession::where('user_id', auth()->id())
             ->latest()
             ->get();
 
@@ -27,33 +27,33 @@ class ChatController extends Controller
             'pertanyaan' => ['required', 'string', 'max:500'],
         ]);
 
-        $percakapan = $request->user()->chatConversations()->create([
-            'judul' => Str::limit($data['pertanyaan'], 40),
+        $percakapan = $request->user()->chatSessions()->create([
+            'title' => Str::limit($data['pertanyaan'], 60),
         ]);
 
         $percakapan->messages()->create([
             'role' => 'user',
-            'isi' => $data['pertanyaan'],
+            'content' => $data['pertanyaan'],
         ]);
 
         $percakapan->messages()->create([
             'role' => 'assistant',
-            'isi' => $ai->tanya($data['pertanyaan']),
+            'content' => $ai->tanya($data['pertanyaan']),
         ]);
 
         return redirect()->route('chat.show', $percakapan);
     }
 
-    public function show(ChatConversation $chatConversation)
+    public function show(ChatSession $chatConversation)
     {
         abort_if($chatConversation->user_id !== auth()->id(), 403);
 
-        $chatConversation->load('messages');
+        $chatConversation->load(['messages' => fn ($query) => $query->orderBy('id')]);
 
         return view('chat.show', ['percakapan' => $chatConversation]);
     }
 
-    public function kirim(Request $request, ChatConversation $chatConversation, RancakAi $ai)
+    public function kirim(Request $request, ChatSession $chatConversation, RancakAi $ai)
     {
         abort_if($chatConversation->user_id !== auth()->id(), 403);
 
@@ -70,12 +70,12 @@ class ChatController extends Controller
 
         $chatConversation->messages()->create([
             'role' => 'user',
-            'isi' => $data['pertanyaan'],
+            'content' => $data['pertanyaan'],
         ]);
 
         $chatConversation->messages()->create([
             'role' => 'assistant',
-            'isi' => $ai->tanya($data['pertanyaan'], $riwayat),
+            'content' => $ai->tanya($data['pertanyaan'], $riwayat),
         ]);
 
         return redirect()->route('chat.show', $chatConversation);

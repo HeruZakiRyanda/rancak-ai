@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Kuis;
+use Illuminate\Database\Seeder;
+
 class KuisSeeder extends Seeder
 {
     /**
@@ -11,7 +12,6 @@ class KuisSeeder extends Seeder
      */
     public function run(): void
     {
-        //
         $data = [
             [
                 'pertanyaan' => 'Rumah adat suku Minangkabau disebut...',

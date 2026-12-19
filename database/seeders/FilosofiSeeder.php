@@ -80,6 +80,28 @@ TEXT,
                 'gambar' => null,
             ],
             [
+                'judul' => 'Dima Bumi Dipijak, Disinan Langik Dijunjuang',
+                'makna' => 'Hormati aturan dan kebiasaan di tempat kita berada.',
+                'deskripsi' => <<<'TEXT'
+Pepatah ini mengajarkan sikap menghargai adat setempat ketika hidup atau berkunjung ke suatu daerah. Di mana pun kita berada, aturan dan kebiasaan masyarakat setempat patut dijunjung.
+
+Maknanya, seseorang yang merantau tetap menjaga adat di kampungnya, namun juga menghormati adat dan tradisi masyarakat tempat ia menetap.
+TEXT,
+                'kategori' => 'Etika & Kesantunan',
+                'gambar' => null,
+            ],
+            [
+                'judul' => 'Barek Samo Dipikua, Ringan Samo Dijinjiang',
+                'makna' => 'Pekerjaan dan tanggung jawab sebaiknya ditanggung bersama.',
+                'deskripsi' => <<<'TEXT'
+Ungkapan tentang gotong royong, kebersamaan, dan saling membantu dalam kehidupan kaum dan masyarakat. Beban yang berat terasa ringan bila dipikul bersama.
+
+Dalam adat Minangkabau, semangat ini tercermin pada kerja sama kaum saat menyelenggarakan upacara adat, membangun rumah gadang, atau membantu anggota kaum yang sedang kesulitan.
+TEXT,
+                'kategori' => 'Musyawarah & Kepemimpinan',
+                'gambar' => null,
+            ],
+            [
                 'judul' => 'Ilak Salangkah, Maju Saribu Langkah',
                 'makna' => 'Mundur selangkah untuk maju seribu langkah.',
                 'deskripsi' => <<<'TEXT'

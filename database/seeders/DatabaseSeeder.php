@@ -15,18 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
 
-         $this->call(EnsiklopediaSeeder::class);
-         $this->call(CeritaSeeder::class);
-         $this->call(BahasaSeeder::class);
-         $this->call(KuisSeeder::class);
-         $this->call(FilosofiSeeder::class);
-         
+        $this->call([
+            EnsiklopediaSeeder::class,
+            CeritaSeeder::class,
+            BahasaSeeder::class,
+            FilosofiSeeder::class,
+            KuisSeeder::class,
+            TekatekiSeeder::class,
+        ]);
     }
 }

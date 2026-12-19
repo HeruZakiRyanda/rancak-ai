@@ -2,14 +2,24 @@
 
 namespace App\Models;
 
+use Database\Factories\ChatMessageFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ChatMessage extends Model
 {
-    protected $fillable = ['chat_conversation_id', 'role', 'isi'];
+    /** @use HasFactory<ChatMessageFactory> */
+    use HasFactory;
 
-    public function conversation()
+    protected $fillable = [
+        'chat_session_id',
+        'role',
+        'content',
+    ];
+
+    public function session(): BelongsTo
     {
-        return $this->belongsTo(ChatConversation::class);
+        return $this->belongsTo(ChatSession::class, 'chat_session_id');
     }
 }

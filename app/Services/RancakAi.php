@@ -29,7 +29,7 @@ class RancakAi
         foreach ($riwayat as $pesan) {
             $messages[] = [
                 'role' => $pesan->role === 'user' ? 'user' : 'assistant',
-                'content' => $pesan->isi,
+                'content' => $pesan->content,
             ];
         }
 

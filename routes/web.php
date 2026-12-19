@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController as ApiAuthController;
+use App\Http\Controllers\Api\ChatController as ApiChatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BahasaController;
 use App\Http\Controllers\CeritaController;
@@ -40,3 +42,33 @@ Route::middleware('auth')->group(function () {
     Route::get('/chat/{chatConversation}', [ChatController::class, 'show'])->name('chat.show');
     Route::post('/chat/{chatConversation}/pesan', [ChatController::class, 'kirim'])->name('chat.kirim');
 });
+
+Route::prefix('api/auth')->name('api.auth.')->group(function (): void {
+    Route::get('/csrf-token', [ApiAuthController::class, 'csrfToken'])->name('csrf-token');
+    Route::post('/register', [ApiAuthController::class, 'register'])
+        ->middleware('throttle:auth-login')
+        ->name('register');
+    Route::post('/login', [ApiAuthController::class, 'login'])
+        ->middleware('throttle:auth-login')
+        ->name('login');
+    Route::get('/user', [ApiAuthController::class, 'user'])
+        ->middleware('auth')
+        ->name('user');
+    Route::post('/logout', [ApiAuthController::class, 'logout'])
+        ->middleware('auth')
+        ->name('logout');
+});
+
+Route::prefix('api/chat')
+    ->name('api.chat.')
+    ->middleware(['auth', 'throttle:ai-chat'])
+    ->group(function (): void {
+        Route::get('/sessions', [ApiChatController::class, 'index'])->name('sessions.index');
+        Route::post('/sessions', [ApiChatController::class, 'store'])->name('sessions.store');
+        Route::get('/sessions/{sessionId}', [ApiChatController::class, 'show'])
+            ->whereNumber('sessionId')
+            ->name('sessions.show');
+        Route::post('/sessions/{sessionId}/messages', [ApiChatController::class, 'send'])
+            ->whereNumber('sessionId')
+            ->name('messages.store');
+    });
