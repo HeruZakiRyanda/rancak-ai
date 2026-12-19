@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-
-class TekatekiSeeder extends Seeder
+use App\Models\Kuis;
+class KuisSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -56,9 +56,15 @@ class TekatekiSeeder extends Seeder
                 'pilihan_b' => 'Lambang kepemimpinan yang tahan celaan dan pujian',
                 'pilihan_c' => 'Lambang kekayaan yang dimiliki seluruh kaum penghulu',
                 'pilihan_d' => 'Lambang keberanian yang tidak gentar di medan perang',
-                'jawaban_benar' => 'c',
-                'pembahasan' => 'CUngkapan adatnya menyebut hitam tahan tempa, putih tahan cuci. Seorang pemimpin harus siap menerima umpat dan puji.',
+                'jawaban_benar' => 'b',
+                'pembahasan' => 'Ungkapan adatnya menyebut hitam tahan tempa, putih tahan cuci. Seorang pemimpin harus siap menerima umpat dan puji.',
             ],
         ];
+        foreach ($data as $item) {
+            Kuis::updateOrCreate(
+                ['pertanyaan' => $item['pertanyaan']],
+                $item
+            );
+        }
     }
 }
