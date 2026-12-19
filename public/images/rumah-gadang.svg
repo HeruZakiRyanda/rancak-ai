@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustrasi Rumah Gadang, rumah adat Minangkabau">
+    <title>Rumah Gadang</title>
+
+    <defs>
+        <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a3333a"/>
+            <stop offset="0.6" stop-color="#7d2028"/>
+            <stop offset="1" stop-color="#5c161d"/>
+        </linearGradient>
+
+        <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c07a44"/>
+            <stop offset="1" stop-color="#9a5931"/>
+        </linearGradient>
+
+        <linearGradient id="postGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8a5230"/>
+            <stop offset="1" stop-color="#6b3c20"/>
+        </linearGradient>
+
+        <!-- Motif ukiran untuk lis atas dinding -->
+        <pattern id="ukirAtas" width="30" height="24" patternUnits="userSpaceOnUse">
+            <rect width="30" height="24" fill="#6e1c23"/>
+            <path d="M15 4 L24 12 L15 20 L6 12 Z" fill="none" stroke="#e3b56a" stroke-width="2"/>
+            <circle cx="15" cy="12" r="2.5" fill="#e3b56a"/>
+            <circle cx="0" cy="12" r="2" fill="#e3b56a"/>
+            <circle cx="30" cy="12" r="2" fill="#e3b56a"/>
+        </pattern>
+
+        <!-- Motif ukiran untuk lis bawah dinding -->
+        <pattern id="ukirBawah" width="30" height="20" patternUnits="userSpaceOnUse">
+            <rect width="30" height="20" fill="#5c321a"/>
+            <path d="M0 10 L7 4 L15 10 L23 4 L30 10" fill="none" stroke="#e3b56a" stroke-width="1.8" opacity="0.85"/>
+        </pattern>
+    </defs>
+
+    <!-- Bayangan tanah -->
+    <ellipse cx="400" cy="518" rx="330" ry="16" fill="#2a211a" opacity="0.12"/>
+
+    <!-- Gonjong belakang (memberi kesan deretan atap) -->
+    <path d="M270 238 C280 212 290 188 300 164 C310 188 320 212 330 238 Z" fill="#681a21"/>
+    <path d="M470 238 C480 212 490 188 500 164 C510 188 520 212 530 238 Z" fill="#681a21"/>
+
+    <!-- Atap utama dengan dua gonjong -->
+    <path d="M118 302
+             C132 240 140 180 150 128
+             C162 152 176 174 196 196
+             C250 224 320 236 400 236
+             C480 236 550 224 604 196
+             C624 174 638 152 650 128
+             C660 180 668 240 682 302 Z"
+          fill="url(#roofGrad)" stroke="#4f1218" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Highlight punggung atap -->
+    <path d="M196 196 C250 224 320 236 400 236 C480 236 550 224 604 196"
+          fill="none" stroke="#d98c7a" stroke-width="3" opacity="0.45" stroke-linecap="round"/>
+    <path d="M210 210 C256 232 324 244 400 244 C476 244 544 232 590 210"
+          fill="none" stroke="#e3b56a" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+
+    <!-- Lis eaves -->
+    <rect x="150" y="298" width="500" height="16" rx="3" fill="#f3e4cf"/>
+    <rect x="150" y="308" width="500" height="3" fill="#d9a55b" opacity="0.85"/>
+
+    <!-- Badan rumah -->
+    <rect x="190" y="314" width="420" height="24" fill="url(#ukirAtas)"/>
+    <rect x="190" y="338" width="420" height="96" fill="url(#wallGrad)"/>
+    <rect x="190" y="434" width="420" height="20" fill="url(#ukirBawah)"/>
+
+    <!-- Tiang sudut dinding -->
+    <rect x="190" y="314" width="14" height="140" fill="#7a4324"/>
+    <rect x="596" y="314" width="14" height="140" fill="#7a4324"/>
+
+    <!-- Jendela kiri -->
+    <g>
+        <rect x="222" y="352" width="84" height="62" rx="4" fill="#efe0c8" stroke="#7a2027" stroke-width="3"/>
+        <rect x="230" y="360" width="68" height="46" fill="#f7ecda" stroke="#7a4324" stroke-width="1.5"/>
+        <rect x="263" y="360" width="2.5" height="46" fill="#7a4324"/>
+        <rect x="230" y="382.5" width="68" height="2.5" fill="#7a4324"/>
+    </g>
+
+    <!-- Panel ukir kiri -->
+    <g>
+        <rect x="318" y="352" width="48" height="64" rx="6" fill="#8f522c" stroke="#6b3c20" stroke-width="2"/>
+        <path d="M342 362 L356 384 L342 406 L328 384 Z" fill="none" stroke="#e3b56a" stroke-width="2"/>
+        <circle cx="342" cy="384" r="3.5" fill="#e3b56a"/>
+    </g>
+
+    <!-- Pintu -->
+    <g>
+        <rect x="372" y="344" width="56" height="110" rx="3" fill="#d9a55b"/>
+        <rect x="378" y="350" width="44" height="104" fill="#5a3220" stroke="#e3b56a" stroke-width="2"/>
+        <rect x="399" y="350" width="2" height="104" fill="#c8954a" opacity="0.8"/>
+        <!-- Ornamen daun pintu kiri & kanan -->
+        <path d="M389.5 382 L398 393 L389.5 404 L381 393 Z" fill="none" stroke="#e3b56a" stroke-width="1.6"/>
+        <path d="M410.5 382 L419 393 L410.5 404 L402 393 Z" fill="none" stroke="#e3b56a" stroke-width="1.6"/>
+        <circle cx="389.5" cy="393" r="2" fill="#e3b56a"/>
+        <circle cx="410.5" cy="393" r="2" fill="#e3b56a"/>
+        <!-- Gagang pintu -->
+        <circle cx="395.5" cy="410" r="2.5" fill="#e3b56a"/>
+        <circle cx="404.5" cy="410" r="2.5" fill="#e3b56a"/>
+    </g>
+
+    <!-- Panel ukir kanan -->
+    <g>
+        <rect x="434" y="352" width="48" height="64" rx="6" fill="#8f522c" stroke="#6b3c20" stroke-width="2"/>
+        <path d="M458 362 L472 384 L458 406 L444 384 Z" fill="none" stroke="#e3b56a" stroke-width="2"/>
+        <circle cx="458" cy="384" r="3.5" fill="#e3b56a"/>
+    </g>
+
+    <!-- Jendela kanan -->
+    <g>
+        <rect x="494" y="352" width="84" height="62" rx="4" fill="#efe0c8" stroke="#7a2027" stroke-width="3"/>
+        <rect x="502" y="360" width="68" height="46" fill="#f7ecda" stroke="#7a4324" stroke-width="1.5"/>
+        <rect x="534.5" y="360" width="2.5" height="46" fill="#7a4324"/>
+        <rect x="502" y="382.5" width="68" height="2.5" fill="#7a4324"/>
+    </g>
+
+    <!-- Balok lantai -->
+    <rect x="184" y="454" width="432" height="12" rx="2" fill="#6d3d22"/>
+    <rect x="184" y="454" width="432" height="3" rx="1.5" fill="#9a5c34"/>
+
+    <!-- Kolong rumah -->
+    <rect x="190" y="466" width="420" height="48" fill="#3f2413" opacity="0.75"/>
+
+    <!-- Tiang penyangga -->
+    <g fill="url(#postGrad)">
+        <rect x="198" y="466" width="12" height="48" rx="3"/>
+        <rect x="246" y="466" width="12" height="48" rx="3"/>
+        <rect x="294" y="466" width="12" height="48" rx="3"/>
+        <rect x="338" y="466" width="12" height="48" rx="3"/>
+        <rect x="450" y="466" width="12" height="48" rx="3"/>
+        <rect x="494" y="466" width="12" height="48" rx="3"/>
+        <rect x="542" y="466" width="12" height="48" rx="3"/>
+        <rect x="590" y="466" width="12" height="48" rx="3"/>
+    </g>
+
+    <!-- Tangga masuk -->
+    <g stroke="#5f351d" stroke-width="1">
+        <rect x="370" y="454" width="60" height="12" fill="#a8653a"/>
+        <rect x="362" y="466" width="76" height="12" fill="#a8653a"/>
+        <rect x="354" y="478" width="92" height="12" fill="#a8653a"/>
+        <rect x="346" y="490" width="108" height="12" fill="#a8653a"/>
+        <rect x="338" y="502" width="124" height="12" fill="#a8653a"/>
+    </g>
+    <g fill="#d9975a">
+        <rect x="370" y="454" width="60" height="3"/>
+        <rect x="362" y="466" width="76" height="3"/>
+        <rect x="354" y="478" width="92" height="3"/>
+        <rect x="346" y="490" width="108" height="3"/>
+        <rect x="338" y="502" width="124" height="3"/>
+    </g>
+</svg>
