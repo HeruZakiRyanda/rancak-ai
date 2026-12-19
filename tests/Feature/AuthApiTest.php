@@ -38,6 +38,25 @@ it('registers a user, hashes the password, and authenticates the session', funct
     expect(Hash::check('minang-budaya-aman', $user->password))->toBeTrue();
 });
 
+it('renders and submits the web registration form', function (): void {
+    $this->get('/register')
+        ->assertOk()
+        ->assertSee('Daftar Akun')
+        ->assertSee(route('register.post'));
+
+    $this->post(route('register.post'), [
+        'name' => 'Rani',
+        'email' => 'rani-web@example.test',
+        'password' => 'minang-budaya-aman',
+        'password_confirmation' => 'minang-budaya-aman',
+    ])->assertRedirect(route('home'))
+        ->assertSessionHas('status', 'Akun berhasil dibuat.');
+
+    $user = User::query()->where('email', 'rani-web@example.test')->firstOrFail();
+    $this->assertAuthenticatedAs($user);
+    expect(Hash::check('minang-budaya-aman', $user->password))->toBeTrue();
+});
+
 it('logs in with valid credentials and rejects invalid credentials with a 422 response', function (): void {
     $user = User::factory()->create([
         'email' => 'uda@example.test',

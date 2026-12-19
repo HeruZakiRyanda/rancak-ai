@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ensiklopedia;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class EnsiklopediaController extends Controller
@@ -14,7 +15,8 @@ class EnsiklopediaController extends Controller
     {
         //
         $ensiklopedia = Ensiklopedia::latest()->get();
-        return view("ensiklopedia.index", ['ensiklopedia' => $ensiklopedia]);
+
+        return view('ensiklopedia.index', ['ensiklopedia' => $ensiklopedia]);
     }
 
     /**
@@ -31,16 +33,15 @@ class EnsiklopediaController extends Controller
     public function store(Request $request)
     {
         //
-        
+
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Ensiklopedia $ensiklopedia)
+    public function show(string $slug): View
     {
-        //
-        return view('ensiklopedia.show', ['item' => $ensiklopedia]);
+        return view('ensiklopedia.detail', ['slug' => $slug]);
     }
 
     /**
