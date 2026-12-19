@@ -18,7 +18,9 @@ class CeritaFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'judul' => fake()->unique()->sentence(3),
+            'isi' => fake()->paragraphs(3, true),
+            'gambar' => null,
         ];
     }
 }
