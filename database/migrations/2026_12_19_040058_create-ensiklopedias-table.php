@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('ensiklopedias', function (Blueprint $table) {
             $table->id();
             $table->string('nama');
-            $table->string('deskripsi')->nullable();
+            $table->text('deskripsi')->nullable();
             $table->string('gambar')->nullable();
+            $table->string('kategori')->nullable();
             $table->timestamps();
         });
     }
