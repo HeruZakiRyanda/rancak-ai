@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Tekateki;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -25,5 +26,6 @@ class DatabaseSeeder extends Seeder
          $this->call(EnsiklopediaSeeder::class);
          $this->call(CeritaSeeder::class);
          $this->call(BahasaSeeder::class);
+         $this->call(TekatekiSeeder::class);
     }
 }
