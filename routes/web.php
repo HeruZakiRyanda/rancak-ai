@@ -7,4 +7,12 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('ensiklopedia', EnsiklopediaController::class);
+
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\BahasaMinangController;
+use App\Http\Controllers\FilosofiController;
+use App\Http\Controllers\KuisController;
+use App\Http\Controllers\CeritaController;
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
