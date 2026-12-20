@@ -215,8 +215,8 @@ Pengujian memakai SQLite in-memory (lihat `phpunit.xml`), sehingga tidak menyent
 
 Chatbot pada halaman `/chat` memakai pendekatan **RAG ringan** tanpa vector database:
 
-1. **Pengambilan konteks** (`konteks()`): pertanyaan di-tokenisasi, kata umum (stopword) dibuang, lalu kata kunci dicocokkan dengan query `LIKE` ke tabel `ensiklopedias`, `ceritas`, `filosofis`, dan `bahasas`. Hasil yang relevan dipotong dan disusun menjadi blok teks berlabel, misalnya `[Ensiklopedia - Rumah Gadang] ...`, lalu digabung menjadi bagian `DATA SITUS`.
-2. **System prompt** (`promptSistem()`): membatasi AI agar hanya membahas budaya Minangkabau, menjawab ringkas dalam bahasa Indonesia (maksimal 3 paragraf), menjadikan `DATA SITUS` sebagai acuan utama, menyebutkan sumber, serta menolak pertanyaan di luar topik dengan sopan.
+1. **Pengambilan konteks** (`konteks()`): pertanyaan di-tokenisasi, kata umum (stopword) dibuang, ditambah sinonim sederhana (misalnya `kuliner` → `makanan`), lalu setiap kata kunci diberi skor kecocokan pada semua tabel konten (`ensiklopedias`, `ceritas`, `filosofis`, `bahasas`, `alat_musiks`, `events`, `wilayah_budayas`, dan `kuis`). Item paling relevan disusun menjadi blok teks berlabel, misalnya `[Ensiklopedia - Rumah Gadang] ...`, hingga batas ±16.000 karakter, lalu ditutup dengan `INDEKS KONTEN SITUS` yang memuat daftar judul seluruh konten. Jika tidak ada kata kunci yang cocok, AI tetap menerima indeks konten situs sebagai acuan.
+2. **System prompt** (`promptSistem()`): menjelaskan fitur-fitur situs RANCAK AI, membatasi AI agar hanya membahas budaya Minangkabau dan isi situs, menjawab ringkas dalam bahasa Indonesia tanpa markdown, menjadikan `DATA SITUS` sebagai acuan utama, meminta AI menyebut semua pilihan relevan untuk pertanyaan umum, menyebutkan sumber, serta menolak pertanyaan di luar topik dengan sopan.
 3. **Few-shot contoh** (`contohPercakapan()`): menambahkan contoh tanya jawab dengan sitasi sumber dan contoh penolakan pertanyaan di luar topik.
 4. **Riwayat percakapan**: 10 pesan terakhir dalam sesi chat disertakan agar jawaban berkesinambungan. Setiap percakapan disimpan di tabel `chat_sessions` dan `chat_messages`, dengan judul otomatis dari 60 karakter pertama pertanyaan.
 5. **Pemanggilan model**: request dikirim ke endpoint chat completions Groq dengan `temperature` 0,5, `max_tokens` 800, timeout 25 detik. Jika API key kosong, provider gagal, atau koneksi bermasalah, pengguna menerima pesan fallback berbahasa Indonesia yang ramah dan detail error dicatat ke log.
@@ -225,7 +225,7 @@ Chatbot pada halaman `/chat` memakai pendekatan **RAG ringan** tanpa vector data
 
 Endpoint `/api/chat/*` (dilindungi middleware `auth` dan rate limiter `ai-chat` 20 request/menit) memakai `ChatCompletionService::reply()`:
 
-- Menyusun system prompt ringkas dan 12 pesan terakhir sebagai riwayat, lalu memanggil `/chat/completions` pada provider yang dikonfigurasi lewat `services.rancak_ai`.
+- Menyusun system prompt dan konteks data situs yang sama melalui `RancakAi::pesanSistem()`, menambahkan 12 pesan terakhir sebagai riwayat, lalu memanggil `/chat/completions` pada provider yang dikonfigurasi lewat `services.rancak_ai`.
 - Kegagalan dikonversi menjadi `App\Exceptions\AiProviderException` dengan kode status yang sesuai (503 bila belum dikonfigurasi, 502 bila provider gagal) dan dikembalikan sebagai respons JSON.
 
 ### Fitur Non-LLM

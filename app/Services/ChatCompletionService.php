@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Log;
 
 class ChatCompletionService
 {
+    public function __construct(private RancakAi $rancakAi)
+    {
+    }
+
     /**
      * @param  list<array{role: string, content: string}>  $history
      */
@@ -32,7 +36,7 @@ class ChatCompletionService
                     'messages' => [
                         [
                             'role' => 'system',
-                            'content' => 'Anda adalah RANCAK AI, asisten budaya Minangkabau. Jawab dengan ramah dalam bahasa Indonesia. Jelaskan konteks adat secara hati-hati; jika tradisi memiliki variasi antar nagari atau Anda tidak yakin, nyatakan hal itu dan jangan mengarang fakta.',
+                            'content' => $this->rancakAi->pesanSistem($message),
                         ],
                         ...$history,
                         [

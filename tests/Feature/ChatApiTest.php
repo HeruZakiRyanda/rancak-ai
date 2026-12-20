@@ -33,12 +33,15 @@ beforeEach(function (): void {
         $table->longText('content');
         $table->timestamps();
     });
+
+    buatTabelBudaya();
 });
 
 afterEach(function (): void {
     Schema::dropIfExists('chat_messages');
     Schema::dropIfExists('chat_sessions');
     Schema::dropIfExists('users');
+    hapusTabelBudaya();
 });
 
 it('saves an authenticated chat exchange and returns the assistant response', function (): void {

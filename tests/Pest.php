@@ -83,6 +83,56 @@ function buatTabelBudaya(): void
         $table->text('contoh')->nullable();
         $table->timestamps();
     });
+
+    Schema::create('alat_musiks', function (Blueprint $table): void {
+        $table->id();
+        $table->string('nama');
+        $table->string('slug')->unique();
+        $table->string('kategori');
+        $table->string('kategori_slug');
+        $table->string('asal')->nullable();
+        $table->text('deskripsi');
+        $table->text('cara_memainkan');
+        $table->string('bahan')->nullable();
+        $table->string('gambar')->nullable();
+        $table->timestamps();
+    });
+
+    Schema::create('events', function (Blueprint $table): void {
+        $table->id();
+        $table->string('judul');
+        $table->text('deskripsi');
+        $table->string('kategori');
+        $table->string('kategori_slug');
+        $table->string('lokasi')->default('Sumatera Barat');
+        $table->string('jadwal')->nullable();
+        $table->string('gambar')->nullable();
+        $table->boolean('unggulan')->default(false);
+        $table->timestamps();
+    });
+
+    Schema::create('wilayah_budayas', function (Blueprint $table): void {
+        $table->id();
+        $table->string('nama');
+        $table->string('slug')->unique();
+        $table->string('jenis', 20);
+        $table->string('label');
+        $table->text('deskripsi');
+        $table->string('daerah')->nullable();
+        $table->timestamps();
+    });
+
+    Schema::create('kuis', function (Blueprint $table): void {
+        $table->id();
+        $table->string('pertanyaan');
+        $table->string('pilihan_a');
+        $table->string('pilihan_b');
+        $table->string('pilihan_c');
+        $table->string('pilihan_d');
+        $table->string('jawaban_benar');
+        $table->text('pembahasan')->nullable();
+        $table->timestamps();
+    });
 }
 
 function hapusTabelBudaya(): void
@@ -91,4 +141,8 @@ function hapusTabelBudaya(): void
     Schema::dropIfExists('filosofis');
     Schema::dropIfExists('ceritas');
     Schema::dropIfExists('bahasas');
+    Schema::dropIfExists('alat_musiks');
+    Schema::dropIfExists('events');
+    Schema::dropIfExists('wilayah_budayas');
+    Schema::dropIfExists('kuis');
 }
