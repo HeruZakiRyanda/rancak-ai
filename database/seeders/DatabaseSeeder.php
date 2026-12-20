@@ -27,6 +27,9 @@ class DatabaseSeeder extends Seeder
             FilosofiSeeder::class,
             KuisSeeder::class,
             TekatekiSeeder::class,
+            EventSeeder::class,
+            WilayahBudayaSeeder::class,
+            AlatMusikSeeder::class,
         ]);
     }
 }

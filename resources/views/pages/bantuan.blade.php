@@ -217,6 +217,28 @@
 
             </div>
 
+
+            <div class="bantuan-feature-card">
+
+                <div class="bantuan-feature-icon">
+                    <i class="fa-solid fa-drum"></i>
+                </div>
+
+                <h3>Alat Musik Minangkabau</h3>
+
+                <p>
+                    Kenali berbagai alat musik tradisional
+                    Minangkabau, mulai dari talempong, saluang,
+                    hingga rabab beserta cara memainkannya.
+                </p>
+
+                <a href="{{ route('alat-musik.index') }}">
+                    Jelajahi Alat Musik
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
         </div>
 
     </div>

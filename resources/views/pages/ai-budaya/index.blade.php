@@ -1,53 +1,44 @@
-
 @extends('layouts.main')
 
 @section('title', 'Tanya RANCAK AI | RANCAK AI')
 
 @section('content')
-
 <section class="ai-page">
 
-    <!-- SIDEBAR -->
     <aside class="ai-sidebar">
 
-        <!-- BRAND -->
         <div class="ai-sidebar-brand">
-
             <div class="ai-brand-icon">
                 <i class="fa-solid fa-landmark"></i>
             </div>
-
             <div>
                 <h2>RANCAK AI</h2>
-                <span>MINANGKABAU CULTURE</span>
+                <p>MINANGKABAU CULTURE</p>
             </div>
-
         </div>
 
-
-        <!-- GAMBAR -->
         <div class="ai-sidebar-image">
-
-            <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                 alt="Rumah Gadang Minangkabau">
-
-            <div class="ai-image-caption">
+            <img src="{{ asset('images/rumah-gadang.jpg') }}" alt="Rumah Gadang Minangkabau">
+            <div class="ai-sidebar-image-overlay">
                 <span>WARISAN LELUHUR</span>
                 <h3>Ranah Minang</h3>
             </div>
-
         </div>
 
+        <p class="ai-sidebar-label">JELAJAHI FITUR</p>
 
-        <!-- MENU -->
-        <div class="ai-sidebar-menu">
-
-            <span class="sidebar-label">JELAJAHI FITUR</span>
-
+        <nav class="ai-sidebar-menu">
             <a href="{{ route('ai.index') }}" class="active">
                 <i class="fa-solid fa-robot"></i>
                 <span>Tanya RANCAK AI</span>
             </a>
+
+            @auth
+                <a href="{{ route('chat.index') }}">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Riwayat Percakapan</span>
+                </a>
+            @endauth
 
             <a href="{{ route('ensiklopedia.index') }}">
                 <i class="fa-solid fa-book-open"></i>
@@ -73,36 +64,23 @@
                 <i class="fa-solid fa-book"></i>
                 <span>Cerita Minangkabau</span>
             </a>
+        </nav>
 
-        </div>
-
-
-        <!-- FOOTER SIDEBAR -->
         <div class="ai-sidebar-footer">
-
-            <i class="fa-solid fa-mountain-sun"></i>
-
-            <div>
-                <strong>Adat Basandi Syarak</strong>
-                <span>Syarak Basandi Kitabullah</span>
-            </div>
-
+            <span>ADAT BASANDI SYARAK</span>
+            <p>Syarak Basandi Kitabullah</p>
+            <small>Menjaga budaya, merawat identitas.</small>
         </div>
 
     </aside>
 
-
-    <!-- MAIN CHAT -->
     <div class="ai-main">
 
-        <!-- TOPBAR -->
         <div class="ai-topbar">
-
             <div>
                 <span class="ai-breadcrumb">
-                    RANCAK AI / TANYA BUDAYA
+                    RANCAK AI <i class="fa-solid fa-chevron-right"></i> <strong>TANYA BUDAYA</strong>
                 </span>
-
                 <h2>Tanya RANCAK AI</h2>
             </div>
 
@@ -110,116 +88,127 @@
                 <span class="status-dot"></span>
                 Asisten Budaya
             </div>
-
         </div>
 
+        <div class="ai-intro">
+            <span class="ai-hero-label">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                ASISTEN DIGITAL BUDAYA MINANGKABAU
+            </span>
 
-        <!-- CHAT SECTION -->
+            <h1>Apa yang ingin kamu ketahui tentang <span>Minangkabau?</span></h1>
+
+            <p>
+                Tanyakan sejarah, adat istiadat, filosofi, kesenian, makanan tradisional,
+                dan kekayaan budaya Minangkabau lainnya.
+            </p>
+        </div>
+
         <div class="ai-chat-section">
 
-            <div class="chat-welcome">
-
-                <div class="chat-welcome-icon">
+            <div class="ai-chat-header">
+                <div class="chat-avatar">
                     <i class="fa-solid fa-robot"></i>
                 </div>
 
-                <span>ASISTEN DIGITAL BUDAYA MINANGKABAU</span>
+                <div class="chat-header-text">
+                    <h3>RANCAK AI</h3>
+                    <p>Asisten budaya Minangkabau</p>
+                </div>
 
-                <h1>Apa yang ingin kamu ketahui tentang Minangkabau?</h1>
-
-                <p>
-                    Tanyakan sejarah, adat istiadat, filosofi,
-                    kesenian, makanan tradisional, dan kekayaan
-                    budaya Minangkabau lainnya.
-                </p>
-
+                <div class="chat-header-badge">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
             </div>
 
-
-            <!-- CHAT BODY -->
             <div class="chat-body" id="chatBody">
 
                 <div class="chat-message bot-message">
-
                     <div class="message-avatar">
                         <i class="fa-solid fa-robot"></i>
                     </div>
 
                     <div class="message-content">
-
                         <span>RANCAK AI</span>
+                        <p>Halo! Selamat datang di RANCAK AI.
 
-                        <p>
-                            Halo! Selamat datang di RANCAK AI.
-
-                            Saya siap membantu kamu mengenal
-                            budaya Minangkabau. Silakan tanyakan
-                            apa saja tentang Ranah Minang!
-                        </p>
-
+Saya siap membantu kamu mengenal budaya Minangkabau. Silakan tanyakan apa saja tentang Ranah Minang!</p>
                     </div>
-
                 </div>
 
             </div>
 
+            @auth
+                <div class="ai-suggestions">
+                    <p class="suggestion-title">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        Coba tanyakan:
+                    </p>
 
-            <!-- SUGGESTIONS -->
-            <div class="chat-suggestions">
+                    <div class="suggestion-list">
+                        <button type="button" data-question="Apa makna Rumah Gadang?">
+                            <i class="fa-solid fa-house"></i>
+                            Makna Rumah Gadang
+                        </button>
 
-                <span>Coba tanyakan:</span>
+                        <button type="button" data-question="Apa filosofi Alam Takambang Jadi Guru?">
+                            <i class="fa-solid fa-leaf"></i>
+                            Filosofi Adat
+                        </button>
 
-                <div class="suggestion-list">
+                        <button type="button" data-question="Apa itu Tari Randai?">
+                            <i class="fa-solid fa-masks-theater"></i>
+                            Kesenian Minang
+                        </button>
 
-                    <button type="button"
-                            data-question="Apa makna Rumah Gadang?">
-                        <i class="fa-solid fa-house"></i>
-                        Makna Rumah Gadang
-                    </button>
-
-                    <button type="button"
-                            data-question="Apa filosofi Alam Takambang Jadi Guru?">
-                        <i class="fa-solid fa-leaf"></i>
-                        Filosofi Adat
-                    </button>
-
-                    <button type="button"
-                            data-question="Apa itu Tari Randai?">
-                        <i class="fa-solid fa-masks-theater"></i>
-                        Kesenian Minang
-                    </button>
-
-                    <button type="button"
-                            data-question="Apa makanan khas Minangkabau?">
-                        <i class="fa-solid fa-bowl-food"></i>
-                        Makanan Tradisional
-                    </button>
-
+                        <button type="button" data-question="Apa makanan khas Minangkabau?">
+                            <i class="fa-solid fa-bowl-food"></i>
+                            Makanan Tradisional
+                        </button>
+                    </div>
                 </div>
 
-            </div>
+                <form class="chat-input" id="chatForm" action="{{ route('chat.store') }}" method="POST">
+                    @csrf
 
+                    <input
+                        type="text"
+                        id="chatInput"
+                        name="pertanyaan"
+                        value="{{ old('pertanyaan') }}"
+                        maxlength="500"
+                        required
+                        placeholder="Tanyakan sesuatu tentang budaya Minangkabau..."
+                        autocomplete="off"
+                    >
 
-            <!-- INPUT CHAT -->
-            <form class="chat-input" id="chatForm">
+                    <button type="submit" id="sendButton" aria-label="Kirim pertanyaan">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
 
-                <input
-                    type="text"
-                    id="chatInput"
-                    placeholder="Tanyakan sesuatu tentang budaya Minangkabau..."
-                    autocomplete="off"
-                >
+                @error('pertanyaan')
+                    <p class="ai-disclaimer" role="alert">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        {{ $message }}
+                    </p>
+                @enderror
+            @else
+                <div class="chat-input" style="align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                    <p style="margin: 0; color: #7a6558; font-size: 13px; padding: 0 6px;">
+                        Masuk terlebih dahulu untuk mulai bertanya kepada RANCAK AI.
+                    </p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="{{ route('login') }}" class="btn-masuk">Masuk</a>
+                        <a href="{{ route('register') }}" class="btn-masuk">Daftar</a>
+                    </div>
+                </div>
+            @endauth
 
-                <button type="submit" id="sendButton">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </button>
-
-            </form>
-
-            <p class="chat-disclaimer">
+            <p class="ai-disclaimer">
                 <i class="fa-solid fa-circle-info"></i>
-                Informasi yang diberikan perlu diverifikasi
-                dengan sumber budaya yang terpercaya.
+                Informasi yang diberikan perlu diverifikasi dengan sumber budaya yang terpercaya.
             </p>
 
         </div>
@@ -228,132 +217,28 @@
 
 </section>
 
-
-<!-- JAVASCRIPT CHAT SEMENTARA -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
     const chatForm = document.getElementById('chatForm');
     const chatInput = document.getElementById('chatInput');
-    const chatBody = document.getElementById('chatBody');
-    const sendButton = document.getElementById('sendButton');
 
-    // Menambahkan pesan ke percakapan
-    function tambahPesan(pesan, tipe) {
+    if (!chatForm || !chatInput) return;
 
-        const message = document.createElement('div');
-
-        message.className = `chat-message ${tipe}-message`;
-
-        const avatar = document.createElement('div');
-        avatar.className = 'message-avatar';
-
-        avatar.innerHTML = tipe === 'bot'
-            ? '<i class="fa-solid fa-robot"></i>'
-            : '<i class="fa-solid fa-user"></i>';
-
-        const content = document.createElement('div');
-        content.className = 'message-content';
-
-        const nama = document.createElement('span');
-        nama.textContent = tipe === 'bot' ? 'RANCAK AI' : 'KAMU';
-
-        const paragraf = document.createElement('p');
-        paragraf.textContent = pesan;
-
-        content.appendChild(nama);
-        content.appendChild(paragraf);
-
-        message.appendChild(avatar);
-        message.appendChild(content);
-
-        chatBody.appendChild(message);
-
-        chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-
-    // Jawaban simulasi
-    function cariJawaban(pertanyaan) {
-
-        const teks = pertanyaan.toLowerCase();
-
-        if (teks.includes('rumah gadang')) {
-            return 'Rumah Gadang merupakan rumah adat Minangkabau. Bangunannya memiliki atap bergonjong yang menjadi ciri khas arsitektur Minangkabau. Rumah ini juga mencerminkan kehidupan keluarga dan identitas kaum.';
-        }
-
-        if (teks.includes('suntiang')) {
-            return 'Suntiang adalah hiasan kepala pengantin perempuan Minangkabau. Suntiang menjadi salah satu bagian penting dari pakaian adat pengantin perempuan.';
-        }
-
-        if (teks.includes('filosofi') || teks.includes('alam takambang')) {
-            return 'Alam Takambang Jadi Guru merupakan filosofi Minangkabau yang mengajarkan bahwa manusia dapat belajar dari alam dan kehidupan di sekitarnya.';
-        }
-
-        if (teks.includes('randai')) {
-            return 'Randai merupakan seni pertunjukan tradisional Minangkabau yang memadukan cerita, gerakan tari, musik, dan unsur silek.';
-        }
-
-        if (teks.includes('makanan') || teks.includes('rendang')) {
-            return 'Minangkabau memiliki berbagai makanan tradisional, seperti rendang, dendeng balado, sate Padang, dan gulai. Rendang dikenal dengan penggunaan rempah-rempah yang kaya.';
-        }
-
-        if (teks.includes('matrilineal') || teks.includes('keturunan')) {
-            return 'Masyarakat Minangkabau mengenal sistem kekerabatan matrilineal, yaitu garis keturunan yang ditarik berdasarkan pihak ibu.';
-        }
-
-        return 'Terima kasih atas pertanyaanmu! Topik tersebut menarik untuk dipelajari. Saat ini saya masih menggunakan jawaban simulasi. Untuk mendapatkan jawaban yang lebih lengkap, fitur ini nantinya perlu dihubungkan dengan layanan AI.';
-    }
-
-
-    // Mengirim pesan
-    function kirimPesan(pesan) {
-
-        if (!pesan.trim()) return;
-
-        tambahPesan(pesan, 'user');
-
-        chatInput.value = '';
-        chatInput.disabled = true;
-        sendButton.disabled = true;
-
-        setTimeout(function () {
-
-            const jawaban = cariJawaban(pesan);
-
-            tambahPesan(jawaban, 'bot');
-
-            chatInput.disabled = false;
-            sendButton.disabled = false;
+    document.querySelectorAll('[data-question]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            chatInput.value = this.dataset.question;
             chatInput.focus();
-
-        }, 700);
-
-    }
-
-
-    // Form submit
-    chatForm.addEventListener('submit', function (event) {
-
-        event.preventDefault();
-
-        kirimPesan(chatInput.value);
-
+        });
     });
 
-
-    // Tombol pertanyaan rekomendasi
-    document.querySelectorAll('[data-question]').forEach(function (button) {
-
-        button.addEventListener('click', function () {
-
-            kirimPesan(this.dataset.question);
-
-        });
-
+    chatForm.addEventListener('submit', function (event) {
+        if (!chatInput.value.trim()) {
+            event.preventDefault();
+            chatInput.focus();
+        }
     });
 
 });
 </script>
-
 @endsection

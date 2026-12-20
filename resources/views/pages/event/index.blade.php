@@ -54,69 +54,11 @@
                 Semua Event
             </button>
 
-            <button class="event-filter" data-filter="festival">
-                Festival
-            </button>
-
-            <button class="event-filter" data-filter="seni">
-                Seni & Pertunjukan
-            </button>
-
-            <button class="event-filter" data-filter="adat">
-                Tradisi Adat
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- EVENT UNGGULAN -->
-    <div class="featured-event">
-
-        <div class="featured-event-image">
-
-            <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                 alt="Ilustrasi festival budaya Minangkabau">
-
-            <span class="featured-badge">
-                EVENT UNGGULAN
-            </span>
-
-        </div>
-
-        <div class="featured-event-content">
-
-            <span class="event-category">
-                FESTIVAL BUDAYA
-            </span>
-
-            <h2>Festival Budaya Minangkabau</h2>
-
-            <p>
-                Kegiatan budaya yang memperkenalkan seni,
-                tradisi, kuliner, dan berbagai warisan
-                masyarakat Minangkabau.
-            </p>
-
-            <div class="event-meta">
-
-                <div>
-                    <i class="fa-solid fa-calendar"></i>
-                    <span>Jadwal diumumkan penyelenggara</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-location-dot"></i>
-                    <span>Sumatera Barat</span>
-                </div>
-
-            </div>
-
-            <a href="#daftar-event" class="event-detail-btn">
-                Lihat Agenda
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
+            @foreach ($events->unique('kategori_slug') as $kategori)
+                <button class="event-filter" data-filter="{{ $kategori->kategori_slug }}">
+                    {{ $kategori->kategori }}
+                </button>
+            @endforeach
 
         </div>
 
@@ -143,245 +85,54 @@
 
         <div class="event-grid">
 
+            @forelse ($events as $event)
+                <article class="event-card" data-category="{{ $event->kategori_slug }}">
 
-            <!-- EVENT 1 -->
-            <article class="event-card" data-category="festival">
+                    <div class="event-card-image">
 
-                <div class="event-card-image">
+                        <img src="{{ asset($event->gambar ?: 'images/rumah-gadang.jpg') }}"
+                             alt="{{ $event->judul }}">
 
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Festival budaya Minangkabau">
-
-                    <span class="event-card-category">
-                        Festival
-                    </span>
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Sumatera Barat
-                    </span>
-
-                    <h3>Festival Budaya Minangkabau</h3>
-
-                    <p>
-                        Perayaan kekayaan seni, budaya,
-                        dan tradisi masyarakat Minangkabau.
-                    </p>
-
-                    <div class="event-card-footer">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            Jadwal menyusul
+                        <span class="event-card-category">
+                            {{ $event->kategori }}
                         </span>
+
                     </div>
 
-                </div>
+                    <div class="event-card-content">
 
-            </article>
-
-
-            <!-- EVENT 2 -->
-            <article class="event-card" data-category="seni">
-
-                <div class="event-card-image">
-
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Pertunjukan seni Randai">
-
-                    <span class="event-card-category">
-                        Seni & Pertunjukan
-                    </span>
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Sumatera Barat
-                    </span>
-
-                    <h3>Pertunjukan Randai</h3>
-
-                    <p>
-                        Menyaksikan seni pertunjukan tradisional
-                        yang memadukan cerita, gerak, dan musik.
-                    </p>
-
-                    <div class="event-card-footer">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            Jadwal menyusul
+                        <span class="event-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            {{ $event->lokasi }}
                         </span>
+
+                        <h3>{{ $event->judul }}</h3>
+
+                        <p>
+                            {{ $event->deskripsi }}
+                        </p>
+
+                        <div class="event-card-footer">
+                            <span>
+                                <i class="fa-regular fa-calendar"></i>
+                                {{ $event->jadwal ?: 'Jadwal menyusul' }}
+                            </span>
+
+                            <button type="button" class="event-lihat-btn" data-event-id="{{ $event->id }}">
+                                Lihat Event
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
                     </div>
 
-                </div>
-
-            </article>
-
-
-            <!-- EVENT 3 -->
-            <article class="event-card" data-category="adat">
-
-                <div class="event-card-image">
-
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Tradisi adat Minangkabau">
-
-                    <span class="event-card-category">
-                        Tradisi Adat
-                    </span>
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Sumatera Barat
-                    </span>
-
-                    <h3>Festival Tradisi Adat</h3>
-
-                    <p>
-                        Mengenal prosesi adat dan nilai-nilai
-                        yang diwariskan oleh masyarakat Minangkabau.
-                    </p>
-
-                    <div class="event-card-footer">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            Jadwal menyusul
-                        </span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- EVENT 4 -->
-            <article class="event-card" data-category="festival">
-
-                <div class="event-card-image">
-
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Festival kuliner Minangkabau">
-
-                    <span class="event-card-category">
-                        Festival
-                    </span>
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Sumatera Barat
-                    </span>
-
-                    <h3>Festival Kuliner Minang</h3>
-
-                    <p>
-                        Mengenal aneka makanan tradisional
-                        dan kekayaan cita rasa Ranah Minang.
-                    </p>
-
-                    <div class="event-card-footer">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            Jadwal menyusul
-                        </span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- EVENT 5 -->
-            <article class="event-card" data-category="seni">
-
-                <div class="event-card-image">
-
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Pertunjukan musik tradisional">
-
-                    <span class="event-card-category">
-                        Seni & Pertunjukan
-                    </span>
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Sumatera Barat
-                    </span>
-
-                    <h3>Pentas Seni Tradisional</h3>
-
-                    <p>
-                        Menampilkan musik, tari, dan kesenian
-                        tradisional dari berbagai daerah Minangkabau.
-                    </p>
-
-                    <div class="event-card-footer">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            Jadwal menyusul
-                        </span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- EVENT 6 -->
-            <article class="event-card" data-category="adat">
-
-                <div class="event-card-image">
-
-                    <img src="{{ asset('images/rumah-gadang.jpg') }}"
-                         alt="Pameran warisan budaya Minangkabau">
-
-                    <span class="event-card-category">
-                        Tradisi Adat
-                    </span>
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Sumatera Barat
-                    </span>
-
-                    <h3>Pameran Warisan Budaya</h3>
-
-                    <p>
-                        Mengenal benda budaya, pakaian adat,
-                        kerajinan, dan peninggalan leluhur.
-                    </p>
-
-                    <div class="event-card-footer">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            Jadwal menyusul
-                        </span>
-                    </div>
-
-                </div>
-
-            </article>
+                </article>
+            @empty
+                <p class="event-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Belum ada event budaya yang tersedia.
+                </p>
+            @endforelse
 
         </div>
 
@@ -416,10 +167,60 @@
 
     </section>
 
+
+    <!-- MODAL DETAIL EVENT -->
+    @php
+        $modalEvents = $events->keyBy('id');
+    @endphp
+
+    <div class="event-modal" id="eventModal" hidden>
+        <div class="event-modal-overlay" data-close-modal></div>
+
+        <div class="event-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="eventModalJudul">
+            <button type="button" class="event-modal-close" data-close-modal aria-label="Tutup detail event">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="event-modal-image">
+                <img id="eventModalGambar" src="" alt="">
+                <span class="event-card-category" id="eventModalKategori"></span>
+            </div>
+
+            <div class="event-modal-content">
+                <span class="event-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="eventModalLokasi"></span>
+                </span>
+
+                <h2 id="eventModalJudul"></h2>
+
+                <p id="eventModalDeskripsi"></p>
+
+                <div class="event-modal-meta">
+                    <div>
+                        <i class="fa-regular fa-calendar"></i>
+                        <div>
+                            <span>Jadwal</span>
+                            <strong id="eventModalJadwal"></strong>
+                        </div>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <span>Lokasi</span>
+                            <strong id="eventModalLokasiDetail"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </section>
 
 
-<!-- FILTER JAVASCRIPT -->
+<!-- FILTER & MODAL JAVASCRIPT -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -452,6 +253,64 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
+    });
+
+    const eventData = @json($modalEvents);
+    const defaultEventImage = @json(asset('images/rumah-gadang.jpg'));
+    const modal = document.getElementById('eventModal');
+    const modalGambar = document.getElementById('eventModalGambar');
+    const modalKategori = document.getElementById('eventModalKategori');
+    const modalJudul = document.getElementById('eventModalJudul');
+    const modalLokasi = document.getElementById('eventModalLokasi');
+    const modalLokasiDetail = document.getElementById('eventModalLokasiDetail');
+    const modalDeskripsi = document.getElementById('eventModalDeskripsi');
+    const modalJadwal = document.getElementById('eventModalJadwal');
+
+    if (!modal) return;
+
+    function gambarEvent(path) {
+        if (!path) return defaultEventImage;
+        if (path.startsWith('http') || path.startsWith('/')) return path;
+        return '/' + path;
+    }
+
+    function bukaModal(id) {
+        const data = eventData[id];
+        if (!data) return;
+
+        modalGambar.src = gambarEvent(data.gambar);
+        modalGambar.alt = data.judul || '';
+        modalKategori.textContent = data.kategori || '';
+        modalJudul.textContent = data.judul || '';
+        modalLokasi.textContent = data.lokasi || '';
+        modalLokasiDetail.textContent = data.lokasi || '';
+        modalDeskripsi.textContent = data.deskripsi || '';
+        modalJadwal.textContent = data.jadwal || 'Jadwal menyusul';
+
+        modal.hidden = false;
+        document.body.classList.add('event-modal-open');
+        modal.querySelector('.event-modal-close').focus();
+    }
+
+    function tutupModal() {
+        modal.hidden = true;
+        document.body.classList.remove('event-modal-open');
+    }
+
+    document.querySelectorAll('[data-event-id]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            bukaModal(this.dataset.eventId);
+        });
+    });
+
+    modal.querySelectorAll('[data-close-modal]').forEach(function (element) {
+        element.addEventListener('click', tutupModal);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.hidden) {
+            tutupModal();
+        }
     });
 
 });

@@ -89,16 +89,40 @@ class BahasaController extends Controller
 
         $pola = '/\b('.implode('|', array_map(fn ($k) => preg_quote($k, '/'), array_keys($kamus))).')\b/iu';
 
+        $cocok = [];
+
         $hasil = preg_replace_callback(
             $pola,
-            fn ($m) => $kamus[strtolower($m[0])] ?? $m[0],
+            function ($m) use ($kamus, &$cocok) {
+                $kunci = strtolower($m[0]);
+
+                if (! isset($kamus[$kunci])) {
+                    return $m[0];
+                }
+
+                $cocok[$kunci] = true;
+
+                return $kamus[$kunci];
+            },
             $data['teks']
         );
+
+        $kataCocok = Bahasa::query()
+            ->whereIn($dari, array_keys($cocok))
+            ->get();
+
+        $lainnya = Bahasa::query()
+            ->whereNotIn('id', $kataCocok->pluck('id'))
+            ->latest()
+            ->take(6)
+            ->get();
 
         return view('bahasa.terjemahkan', [
             'teks' => $data['teks'],
             'hasil' => $hasil,
             'arah' => $data['arah'],
+            'kataCocok' => $kataCocok,
+            'lainnya' => $lainnya,
         ]);
     }
 }

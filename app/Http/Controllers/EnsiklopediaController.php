@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Ensiklopedia;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class EnsiklopediaController extends Controller
 {
@@ -41,7 +42,32 @@ class EnsiklopediaController extends Controller
      */
     public function show(string $slug): View
     {
-        return view('ensiklopedia.detail', ['slug' => $slug]);
+        $item = ctype_digit($slug)
+            ? Ensiklopedia::query()->find((int) $slug)
+            : Ensiklopedia::query()->get()->first(
+                fn (Ensiklopedia $entry): bool => Str::slug($entry->nama) === $slug
+            );
+
+        abort_if($item === null, 404);
+
+        $terkait = Ensiklopedia::query()
+            ->whereKeyNot($item->getKey())
+            ->when($item->kategori, fn ($query) => $query->where('kategori', $item->kategori))
+            ->take(3)
+            ->get();
+
+        if ($terkait->count() < 3) {
+            $lainnya = Ensiklopedia::query()
+                ->whereKeyNot($item->getKey())
+                ->whereNotIn('id', $terkait->pluck('id'))
+                ->latest()
+                ->take(3 - $terkait->count())
+                ->get();
+
+            $terkait = $terkait->concat($lainnya)->values();
+        }
+
+        return view('ensiklopedia.detail', ['item' => $item, 'terkait' => $terkait]);
     }
 
     /**

@@ -3,6 +3,7 @@
 @section('title', 'Kuis Budaya Minangkabau')
 
 @section('content')
+<div class="px-6 py-10">
 <section class="mx-auto max-w-2xl rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
     <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-300">Soal {{ $posisi }} dari {{ $total }}</p>
     <h1 class="mt-3 text-2xl font-bold">{{ $soal->pertanyaan }}</h1>
@@ -22,4 +23,5 @@
         <button type="submit" class="mt-2 rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800">Kirim jawaban</button>
     </form>
 </section>
+</div>
 @endsection

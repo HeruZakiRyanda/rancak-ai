@@ -3,6 +3,7 @@
 @section('title', 'Masuk | RANCAK AI')
 
 @section('content')
+<div class="px-6 py-10">
 <section class="mx-auto max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
     <h1 class="text-2xl font-bold">Masuk ke RANCAK AI</h1>
     <p class="mt-2 text-sm text-stone-600 dark:text-slate-400">Masuk untuk melanjutkan percakapan dan menjelajahi budaya Minangkabau.</p>
@@ -34,4 +35,5 @@
         Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-emerald-700 underline dark:text-emerald-300">Daftar di sini</a>.
     </p>
 </section>
+</div>
 @endsection

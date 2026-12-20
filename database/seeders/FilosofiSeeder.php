@@ -22,7 +22,6 @@ Falsafah ini menjadi landasan utama kehidupan masyarakat Minangkabau. Segala atu
 Dengan falsafah ini, setiap keputusan adat diambil dengan pertimbangan agama, akal sehat, dan musyawarah. Adat yang baik adalah adat yang membawa kemaslahatan bagi seluruh nagari.
 TEXT,
                 'kategori' => 'Falsafah Hidup',
-                'gambar' => '/images/rumah-gadang.svg',
             ],
             [
                 'judul' => 'Alam Takambang Jadi Guru',
@@ -33,7 +32,6 @@ Masyarakat Minangkabau memandang alam sebagai sumber ilmu dan pelajaran. Dari ta
 Pepatah ini mengajarkan agar manusia peka mengamati alam, menghormatinya, dan mengambil hikmah dari setiap kejadian di sekitarnya.
 TEXT,
                 'kategori' => 'Falsafah Hidup',
-                'gambar' => '/images/rumah-gadang.svg',
             ],
             [
                 'judul' => 'Kato Nan Ampek',
@@ -44,7 +42,6 @@ Kato Nan Ampek adalah pedoman berbicara dalam adat Minangkabau. Pertama, kato ma
 Ketiga, kato malereng — tutur kata kepada lawan bicara yang sederajat namun perlu kehati-hatian. Keempat, kato mandata — tutur kata kepada teman sebaya. Keempatnya mengajarkan kesantunan dan penghormatan dalam berkomunikasi.
 TEXT,
                 'kategori' => 'Etika & Kesantunan',
-                'gambar' => null,
             ],
             [
                 'judul' => 'Raso jo Pareso',
@@ -55,7 +52,6 @@ Raso jo Pareso menggabungkan kepekaan perasaan dengan ketelitian akal. Seseorang
 Falsafah ini mengajarkan empati kepada sesama, sekaligus sikap hati-hati agar keputusan yang diambil tidak menyakiti orang lain dan tetap sesuai dengan aturan adat.
 TEXT,
                 'kategori' => 'Etika & Kesantunan',
-                'gambar' => null,
             ],
             [
                 'judul' => 'Bajanjang Naik, Batanggo Turun',
@@ -66,7 +62,6 @@ Pepatah ini mengajarkan bahwa setiap urusan diselesaikan melalui tingkatan yang 
 Dalam praktiknya, seorang anak kemenakan yang punya persoalan sebaiknya berbicara kepada mamaknya, sebelum dibawa ke ninik mamak atau penghulu. Dengan begitu keputusan diambil dengan tertib dan disegani bersama.
 TEXT,
                 'kategori' => 'Musyawarah & Kepemimpinan',
-                'gambar' => null,
             ],
             [
                 'judul' => 'Duduak Samo Randah, Tagak Samo Tinggi',
@@ -77,7 +72,6 @@ Pepatah ini menggambarkan prinsip kesetaraan dalam adat Minangkabau. Dalam musya
 Maknanya, keputusan bersama harus lahir dari kesepakatan yang setara. Penghulu, ninik mamak, alim ulama, hingga anak kemenakan duduk dalam satu ruang yang sama untuk mencapai mufakat demi kepentingan nagari.
 TEXT,
                 'kategori' => 'Musyawarah & Kepemimpinan',
-                'gambar' => null,
             ],
             [
                 'judul' => 'Dima Bumi Dipijak, Disinan Langik Dijunjuang',
@@ -88,7 +82,6 @@ Pepatah ini mengajarkan sikap menghargai adat setempat ketika hidup atau berkunj
 Maknanya, seseorang yang merantau tetap menjaga adat di kampungnya, namun juga menghormati adat dan tradisi masyarakat tempat ia menetap.
 TEXT,
                 'kategori' => 'Etika & Kesantunan',
-                'gambar' => null,
             ],
             [
                 'judul' => 'Barek Samo Dipikua, Ringan Samo Dijinjiang',
@@ -99,7 +92,6 @@ Ungkapan tentang gotong royong, kebersamaan, dan saling membantu dalam kehidupan
 Dalam adat Minangkabau, semangat ini tercermin pada kerja sama kaum saat menyelenggarakan upacara adat, membangun rumah gadang, atau membantu anggota kaum yang sedang kesulitan.
 TEXT,
                 'kategori' => 'Musyawarah & Kepemimpinan',
-                'gambar' => null,
             ],
             [
                 'judul' => 'Ilak Salangkah, Maju Saribu Langkah',
@@ -110,7 +102,6 @@ Pepatah ini mengajarkan strategi: sesekali mengalah atau mundur bukan tanda lema
 Dalam Hikayat Cindua Mato, hulubalang kerajaan Pagaruyuang ini rela mengalah dan menjadi budak untuk menyelidiki kelemahan lawannya, sebelum akhirnya memenangkan pertempuran. Kesabaran dan kecerdikan mengalahkan kesombongan.
 TEXT,
                 'kategori' => 'Kebijaksanaan',
-                'gambar' => null,
             ],
         ];
 

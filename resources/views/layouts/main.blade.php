@@ -35,8 +35,13 @@
 
 <body>
 
+    <div id="scrollProgress" aria-hidden="true"></div>
+
     <!-- HEADER -->
     @include('layouts.header')
+
+    <!-- SLOGAN -->
+    @include('layouts.slogan')
 
 
     <!-- MAIN CONTENT -->
@@ -49,6 +54,8 @@
 
     <!-- FOOTER -->
     <footer class="bg-stone-950 text-stone-100">
+        <div class="batik-strip" aria-hidden="true"></div>
+
         <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-3">
             <div class="grid content-start gap-3">
                 <h2 class="flex items-center gap-3 text-xl font-bold">
@@ -84,6 +91,14 @@
             </p>
         </div>
     </footer>
+
+    <button type="button" id="backToTop" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    @include('layouts.welcome')
+
+    <script src="{{ asset('js/rancak-inovasi.js') }}" defer></script>
 
     @stack('scripts')
 

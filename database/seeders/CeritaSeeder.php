@@ -54,6 +54,34 @@ class CeritaSeeder extends Seeder
                 'gambar' => '/images/anggun-nan-tongga.jpg',
             ],
 
+            [
+                'judul' => 'Danau Maninjau',
+                'isi' => <<<'TEXT'
+                    Legenda Danau Maninjau berasal dari Kabupaten Agam, Sumatra Barat, dan berkisah tentang Gunung Tinjau yang puncaknya memiliki kawah sangat luas. Di kaki gunung itu tinggal sepuluh bersaudara yatim piatu, terdiri dari sembilan lelaki yang dikenal sebagai Bujang Sembilan (Kukuban, Kudun, Bayua, Malintang, Galapuang, Balok, Batang, Bayang, dan Kaciak) serta seorang adik perempuan bernama Siti Rasani atau Sani. Mereka menggarap sawah warisan orang tua dan dibimbing oleh mamak mereka, Datuk Limbatang.
+
+                    Sani dan Giran, putra Datuk Limbatang, saling mencintai dan hubungan mereka pun direstui keluarga. Namun Kukuban menyimpan dendam karena merasa dipermalukan ketika Giran menangkis tendangannya hingga kakinya patah dalam gelanggang silat. Ketika Datuk Limbatang datang melamar Sani untuk Giran, Kukuban dengan tegas menolak dan berkata bahwa Giran tidak pantas menjadi suami adiknya.
+
+                    Suatu hari Kukuban bersama warga mendapati Sani dan Giran di ladang tepi sungai. Giran sedang mengobati luka gores di paha Sani yang terkena duri, tetapi Kukuban menuduh mereka berbuat tercela dan menggiring keduanya ke sidang adat. Meski membela diri, sidang memutuskan keduanya bersalah dan dihukum dibuang ke kawah Gunung Tinjau. Sebelum melompat, Giran berdoa agar tubuh mereka dihancurkan jika memang bersalah, tetapi jika tidak bersalah gunung itu meletus dan Bujang Sembilan dikutuk menjadi ikan.
+
+                    Doa itu terkabul. Gunung Tinjau meletus dahsyat, menghancurkan kampung, dan kawahnya kemudian berubah menjadi Danau Maninjau. Nama-nama tokoh dalam legenda ini diabadikan menjadi nama nagari di sekitar danau, seperti Tanjung Sani, Bayua, Koto Malintang, dan Sungai Batang. Kisah ini mengajarkan bahwa dendam dan fitnah dapat membawa malapetaka bagi banyak orang.
+                TEXT,
+                'gambar' => '/images/danaumaninjau.jpg',
+            ],
+
+            [
+                'judul' => 'Sabai Nan Aluih',
+                'isi' => <<<'TEXT'
+                    Kaba Sabai Nan Aluih berasal dari Padang Tarok, Agam. Sabai adalah putri Rajo Babanding, raja bijak yang sangat ia cintai. Kecantikan dan kelembutan Sabai tersiar hingga ke Kampung Situjuh, tempat sahabat lama ayahnya, Rajo Nan Panjang, tinggal. Rajo Nan Panjang yang sudah berusia tua mengutus orang untuk melamar Sabai, tetapi lamaran itu ditolak dengan halus karena usia mereka terpaut jauh. Merasa harga dirinya tersinggung, ia datang sendiri untuk melamar, ditolak lagi, lalu menantang Rajo Babanding berduel.
+
+                    Di Padang Panahunan kedua raja bertarung sengit hingga para pengawal mereka tumbang. Ketika Rajo Babanding hampir menang, pengawal Rajo Nan Panjang secara licik menembak dadanya hingga tewas. Seorang gembala yang menyaksikan peristiwa itu segera memberi kabar kepada Sabai.
+
+                    Tanpa ragu Sabai mengambil senapan dan bergegas ke Padang Panahunan. Di tengah jalan ia berpapasan dengan Rajo Nan Panjang yang malah menertawakannya dengan angkuh. Dengan hati membara karena marah, Sabai menodongkan senapannya dan menarik pelatuk. Rajo Nan Panjang terjatuh seketika, sedangkan para pengawalnya melarikan diri ketakutan.
+
+                    Sabai berlari menuju ayahnya, tetapi ayahnya sudah tidak bernyawa. Ia menangis sejadi-jadinya di padang itu, menyadari bahwa keadilan telah ditegakkan namun harus dibayar dengan kehilangan orang yang paling dicintainya. Kaba ini mengajarkan keberanian membela kebenaran dan menjaga kehormatan keluarga.
+                TEXT,
+                'gambar' => '/images/sabainanaluih.png',
+            ],
+
         ];
         foreach ($data as $item) {
             Cerita::updateOrCreate(

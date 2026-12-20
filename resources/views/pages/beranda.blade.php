@@ -79,4 +79,111 @@
     </div>
 </section>
 
+<section class="inovasi-section" data-reveal>
+    <div class="stat-strip">
+        @foreach ($statistik as $stat)
+            <div class="stat-item">
+                <i class="fa-solid {{ $stat['ikon'] }}" aria-hidden="true"></i>
+                <strong class="stat-number" data-count="{{ $stat['nilai'] }}">0</strong>
+                <span>{{ $stat['label'] }}</span>
+            </div>
+        @endforeach
+    </div>
+</section>
+
+<section class="inovasi-section" data-reveal>
+    <div class="section-heading">
+        <div>
+            <span>JELAJAHI KOLEKSI</span>
+            <h2>Dari Ensiklopedia Budaya</h2>
+        </div>
+        <a href="{{ route('ensiklopedia.index') }}" class="section-link">
+            Lihat semua <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    <div class="inovasi-grid-3">
+        @forelse ($ensiklopediaPilihan as $item)
+            <a href="{{ route('ensiklopedia.show', \Illuminate\Support\Str::slug($item->nama)) }}" class="inovasi-card">
+                <div class="inovasi-card-img">
+                    <img src="{{ asset($item->gambar ?: 'images/rumah-gadang.jpg') }}" alt="{{ $item->nama }}" loading="lazy">
+                    <span>{{ $item->kategori ?: 'Budaya' }}</span>
+                </div>
+                <div class="inovasi-card-body">
+                    <h3>{{ $item->nama }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($item->deskripsi, 110) }}</p>
+                </div>
+            </a>
+        @empty
+            <p class="inovasi-empty">Belum ada koleksi budaya yang tersedia.</p>
+        @endforelse
+    </div>
+</section>
+
+<section class="inovasi-section kearifan-grid" data-reveal>
+    @if ($pepatah->isNotEmpty())
+        <div class="pepatah-card" id="pepatahCard">
+            <span class="kearifan-label">
+                <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+                PEPATAH MINANG
+            </span>
+
+            @foreach ($pepatah as $index => $p)
+                <div class="pepatah-slide {{ $index === 0 ? 'active' : '' }}">
+                    <h2>{{ $p->judul }}</h2>
+                    <p>{{ $p->makna }}</p>
+                    <a href="{{ route('filosofi.show', $p->id) }}">
+                        Makna lengkap <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            @endforeach
+
+            @if ($pepatah->count() > 1)
+                <div class="pepatah-nav">
+                    @foreach ($pepatah as $index => $p)
+                        <button type="button" class="pepatah-dot {{ $index === 0 ? 'active' : '' }}" data-goto="{{ $index }}" aria-label="Pepatah {{ $index + 1 }}"></button>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    @endif
+
+    @if ($kataHariIni)
+        <div class="kata-card">
+            <span class="kearifan-label">
+                <i class="fa-solid fa-language" aria-hidden="true"></i>
+                KATA MINANG HARI INI
+            </span>
+            <div class="kata-pair">
+                <strong>{{ $kataHariIni->minang }}</strong>
+                <span>artinya {{ $kataHariIni->indonesia }}</span>
+            </div>
+            <em>{{ $kataHariIni->kategori ?: 'umum' }}</em>
+            @if ($kataHariIni->contoh)
+                <p class="kata-contoh">"{{ $kataHariIni->contoh }}"</p>
+            @endif
+            <a href="{{ route('bahasa.index') }}">
+                Buka kamus lengkap <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    @endif
+</section>
+
+<section class="cta-banner" data-reveal>
+    <div>
+        <span>UJI WAWASANMU</span>
+        <h2>Sudah seberapa kenal kamu dengan budaya Minangkabau?</h2>
+        <p>Jawab kuis singkat dan lihat skor pengetahuan budayamu.</p>
+    </div>
+    <div class="cta-actions">
+        <a href="{{ route('kuis.index') }}" class="btn-jelajah">
+            Mulai Kuis Budaya
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="{{ route('ai.index') }}" class="cta-secondary">Tanya RANCAK AI</a>
+    </div>
+</section>
+
+@include('layouts.music-beranda')
+
 @endsection

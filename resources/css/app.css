@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../views/**/*.blade.php';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -53,26 +55,14 @@
     textarea:focus-visible,
     button:focus-visible,
     a:focus-visible {
-        outline: 2px solid #15803d;
+        outline: 2px solid #741f27;
         outline-offset: 2px;
     }
 
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-        border-color: #15803d;
-        box-shadow: 0 0 0 3px rgb(21 128 61 / 15%);
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    @layer base {
-        input:not([type='radio']):not([type='checkbox']),
-        select,
-        textarea {
-            border-color: #334155;
-            background-color: #020617;
-            color: #f1f5f9;
-        }
+        border-color: #741f27;
+        box-shadow: 0 0 0 3px rgb(116 31 39 / 15%);
     }
 }
