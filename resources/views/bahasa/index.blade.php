@@ -3,7 +3,7 @@
 @section('title', 'Kamus Bahasa Minang | RANCAK AI')
 
 @section('content')
-<section>
+<section class="mx-auto max-w-6xl px-6 py-10">
     <h1 class="text-3xl font-bold sm:text-4xl">Kamus Bahasa Minang</h1>
     <p class="mt-3 max-w-2xl text-stone-600 dark:text-slate-400">Cari arti kata dan terjemahkan frasa sederhana dari atau ke bahasa Minang.</p>
 

@@ -31,15 +31,27 @@ class ChatController extends Controller
             'title' => Str::limit($data['pertanyaan'], 60),
         ]);
 
-        $percakapan->messages()->create([
+        $pesanPengguna = $percakapan->messages()->create([
             'role' => 'user',
             'content' => $data['pertanyaan'],
         ]);
 
-        $percakapan->messages()->create([
+        $pesanAi = $percakapan->messages()->create([
             'role' => 'assistant',
             'content' => $ai->tanya($data['pertanyaan']),
         ]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'session_id' => $percakapan->id,
+                'title' => $percakapan->title,
+                'redirect' => route('chat.show', $percakapan),
+                'messages' => [
+                    ['role' => 'user', 'content' => $pesanPengguna->content],
+                    ['role' => 'assistant', 'content' => $pesanAi->content],
+                ],
+            ], 201);
+        }
 
         return redirect()->route('chat.show', $percakapan);
     }
@@ -66,17 +78,29 @@ class ChatController extends Controller
             ->limit(10)
             ->get()
             ->reverse()
-            ->values();
+            ->values()
+            ->all();
 
-        $chatConversation->messages()->create([
+        $pesanPengguna = $chatConversation->messages()->create([
             'role' => 'user',
             'content' => $data['pertanyaan'],
         ]);
 
-        $chatConversation->messages()->create([
+        $pesanAi = $chatConversation->messages()->create([
             'role' => 'assistant',
             'content' => $ai->tanya($data['pertanyaan'], $riwayat),
         ]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'session_id' => $chatConversation->id,
+                'redirect' => route('chat.show', $chatConversation),
+                'messages' => [
+                    ['role' => 'user', 'content' => $pesanPengguna->content],
+                    ['role' => 'assistant', 'content' => $pesanAi->content],
+                ],
+            ], 201);
+        }
 
         return redirect()->route('chat.show', $chatConversation);
     }

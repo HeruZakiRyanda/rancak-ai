@@ -3,6 +3,7 @@
 @section('title', $item->indonesia.' | Kamus Bahasa Minang')
 
 @section('content')
+<div class="px-6 py-10">
 <article class="mx-auto max-w-2xl rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
     <a href="{{ route('bahasa.index') }}" class="text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-300">Kembali ke kamus</a>
     <h1 class="mt-6 text-3xl font-bold">{{ $item->indonesia }}</h1>
@@ -17,4 +18,5 @@
         </div>
     @endif
 </article>
+</div>
 @endsection

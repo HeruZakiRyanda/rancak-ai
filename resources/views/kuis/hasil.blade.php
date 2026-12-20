@@ -3,7 +3,7 @@
 @section('title', 'Hasil Kuis Budaya')
 
 @section('content')
-<section class="mx-auto max-w-3xl">
+<section class="mx-auto max-w-3xl px-6 py-10">
     <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center dark:border-emerald-900 dark:bg-emerald-950 sm:p-8">
         <p class="font-semibold text-emerald-800 dark:text-emerald-300">Kuis selesai</p>
         <h1 class="mt-2 text-3xl font-bold">Skor {{ $skor }}</h1>

@@ -3,7 +3,7 @@
 @section('title', $item->judul.' | Cerita Minangkabau')
 
 @section('content')
-<article class="mx-auto max-w-4xl">
+<article class="mx-auto max-w-4xl px-6 py-10">
     <a href="{{ route('cerita.index') }}" class="text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-300">Kembali ke daftar cerita</a>
     @if ($item->gambar)
         <img src="{{ asset($item->gambar) }}" alt="{{ $item->judul }}" class="mt-6 max-h-[28rem] w-full rounded-2xl object-cover">

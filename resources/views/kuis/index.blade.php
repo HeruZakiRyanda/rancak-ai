@@ -3,48 +3,25 @@
 @section('title', 'Kuis Budaya Minangkabau')
 
 @section('content')
-@php
-    $progressPercent = $total > 0 ? (int) round(($posisi / $total) * 100) : 0;
-@endphp
-
-<section class="kuis-page quiz-page">
-    <header class="quiz-page-heading">
-        <span class="quiz-heading-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
-        <div>
-            <p class="catalog-eyebrow">UJI PENGETAHUANMU</p>
-            <h1>Kuis Budaya</h1>
-            <p>Uji pengetahuanmu tentang budaya Minangkabau!</p>
-        </div>
-    </header>
-
-    <div class="quiz-card">
-        <div class="quiz-progress-meta">
-            <span>Soal {{ $posisi }} dari {{ $total }}</span>
-            <span>{{ $progressPercent }}%</span>
-        </div>
-        <div class="quiz-progress" role="progressbar" aria-label="Progres kuis" aria-valuenow="{{ $progressPercent }}" aria-valuemin="0" aria-valuemax="100">
-            <span style="width: {{ $progressPercent }}%"></span>
-        </div>
-
-        <h2>{{ $soal->pertanyaan }}</h2>
+<div class="px-6 py-10">
+<section class="mx-auto max-w-2xl rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+    <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-300">Soal {{ $posisi }} dari {{ $total }}</p>
+    <h1 class="mt-3 text-2xl font-bold">{{ $soal->pertanyaan }}</h1>
 
     @if ($errors->any())
-        <p class="kuis-error" role="alert">{{ $errors->first() }}</p>
+        <p class="mt-4 text-sm text-red-700 dark:text-red-300" role="alert">{{ $errors->first() }}</p>
     @endif
 
-    <form action="{{ route('kuis.cek') }}" method="POST" class="quiz-form">
+    <form action="{{ route('kuis.cek') }}" method="POST" class="mt-6 grid gap-3">
         @csrf
         @foreach (['a' => $soal->pilihan_a, 'b' => $soal->pilihan_b, 'c' => $soal->pilihan_c, 'd' => $soal->pilihan_d] as $huruf => $pilihan)
-            <label class="answer-option">
-                <input type="radio" name="jawaban" value="{{ $huruf }}" @checked(old('jawaban') === $huruf) required>
-                <span class="answer-option-copy"><span class="answer-option-letter">{{ strtoupper($huruf) }}</span>{{ $pilihan }}</span>
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-stone-200 p-4 hover:border-emerald-500 dark:border-slate-700">
+                <input type="radio" name="jawaban" value="{{ $huruf }}" @checked(old('jawaban') === $huruf) required class="mt-1 accent-emerald-700">
+                <span><span class="font-semibold uppercase">{{ $huruf }}.</span> {{ $pilihan }}</span>
             </label>
         @endforeach
-        <div class="quiz-navigation">
-            <a href="{{ route('home') }}" class="quiz-back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Beranda</a>
-            <button type="submit" class="quiz-submit-button">Kirim jawaban <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-        </div>
+        <button type="submit" class="mt-2 rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800">Kirim jawaban</button>
     </form>
-    </div>
 </section>
+</div>
 @endsection

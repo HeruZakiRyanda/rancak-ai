@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlatMusikController;
 use App\Http\Controllers\Api\AuthController as ApiAuthController;
 use App\Http\Controllers\Api\ChatController as ApiChatController;
 use App\Http\Controllers\AuthController;
@@ -7,17 +8,22 @@ use App\Http\Controllers\BahasaController;
 use App\Http\Controllers\CeritaController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\EnsiklopediaController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\FilosofiController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KuisController;
+use App\Http\Controllers\PencarianController;
+use App\Http\Controllers\WilayahBudayaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('/hom', '/')->name('home.legacy');
+Route::get('/cari', [PencarianController::class, 'index'])->name('cari');
 
 Route::view('/ai-budaya', 'pages.ai-budaya.index')->name('ai.index');
-Route::view('/peta-budaya', 'pages.peta-budaya.index')->name('peta.index');
-Route::view('/event', 'pages.event.index')->name('event.index');
+Route::get('/peta-budaya', [WilayahBudayaController::class, 'index'])->name('peta.index');
+Route::get('/event', [EventController::class, 'index'])->name('event.index');
+Route::get('/alat-musik', [AlatMusikController::class, 'index'])->name('alat-musik.index');
 Route::view('/tentang', 'pages.tentang')->name('tentang');
 Route::view('/bantuan', 'pages.bantuan')->name('bantuan');
 
@@ -39,11 +45,9 @@ Route::get('/bahasa-minang', [BahasaController::class, 'index'])->name('bahasa.i
 Route::post('/bahasa-minang/terjemahkan', [BahasaController::class, 'terjemahkan'])->name('bahasa.terjemahkan');
 Route::get('/bahasa-minang/{bahasa}', [BahasaController::class, 'show'])->name('bahasa.show');
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
 Route::middleware('guest')->group(function (): void {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
     Route::view('/register', 'register')->name('register');
     Route::post('/register', [AuthController::class, 'register'])
         ->middleware('throttle:auth-login')
@@ -51,6 +55,7 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
     Route::post('/chat', [ChatController::class, 'store'])->name('chat.store');
     Route::get('/chat/{chatConversation}', [ChatController::class, 'show'])->name('chat.show');

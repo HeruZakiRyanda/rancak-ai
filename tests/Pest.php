@@ -1,6 +1,8 @@
 <?php
 
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /*
@@ -44,7 +46,49 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function buatTabelBudaya(): void
 {
-    // ..
+    Schema::create('ensiklopedias', function (Blueprint $table): void {
+        $table->id();
+        $table->string('nama');
+        $table->text('deskripsi')->nullable();
+        $table->string('gambar')->nullable();
+        $table->string('kategori')->nullable();
+        $table->timestamps();
+    });
+
+    Schema::create('filosofis', function (Blueprint $table): void {
+        $table->id();
+        $table->string('judul');
+        $table->text('makna');
+        $table->text('deskripsi')->nullable();
+        $table->string('kategori')->nullable();
+        $table->string('gambar')->nullable();
+        $table->timestamps();
+    });
+
+    Schema::create('ceritas', function (Blueprint $table): void {
+        $table->id();
+        $table->string('judul');
+        $table->text('isi');
+        $table->string('gambar')->nullable();
+        $table->timestamps();
+    });
+
+    Schema::create('bahasas', function (Blueprint $table): void {
+        $table->id();
+        $table->string('indonesia');
+        $table->string('minang');
+        $table->string('kategori')->nullable();
+        $table->text('contoh')->nullable();
+        $table->timestamps();
+    });
+}
+
+function hapusTabelBudaya(): void
+{
+    Schema::dropIfExists('ensiklopedias');
+    Schema::dropIfExists('filosofis');
+    Schema::dropIfExists('ceritas');
+    Schema::dropIfExists('bahasas');
 }

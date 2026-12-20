@@ -31,7 +31,9 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home')->with('status', 'Akun berhasil dibuat.');
+        return redirect()->route('home')
+            ->with('status', 'Akun berhasil dibuat.')
+            ->with('welcome_sound', true);
     }
 
     public function login(Request $request)
@@ -44,7 +46,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('home'));
+            return redirect()->intended(route('home'))->with('welcome_sound', true);
         }
 
         return back()
